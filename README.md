@@ -1,29 +1,31 @@
 # Hi, I'm Siddartha Kailasa 👋
 
-Student developer building practical applications with AI, software engineering, and modern web technologies.
+**Student Developer · AI/ML · Web Applications · Agentic AI · Hackathons**
+
+I enjoy turning ideas into working software and exploring how AI can solve practical problems.
 
 <p align="left">
-  <img src="./assets/siddartha-coding.gif" width="380" alt="Siddartha Coding Animation" />
+  <img src="./assets/siddartha-coding.gif" width="190" alt="Siddartha coding animation" />
 </p>
 
 ---
 
 ## About Me
 
-- 🎓 **Undergraduate Student** pursuing B.Tech at Gokaraju Rangaraju Institute of Engineering and Technology (GRIET).
-- 💻 **Software & Web Developer:** Building responsive, performant applications using TypeScript, React, and cloud backends.
-- 🤖 **Applied AI Enthusiast:** Exploring multimodal AI integrations, LLM workflows, and computer vision for real-world impact.
-- 🚀 **Problem Solver & Builder:** Active hackathon participant focused on civic, educational, and environmental solutions.
-- 🌱 **Continuous Learner:** Expanding expertise in distributed system concepts, backend services, and cloud platforms.
+- 🎓 **B.Tech student** at Gokaraju Rangaraju Institute of Engineering and Technology (GRIET), 2025–2029.
+- 💻 **Software & Web Development:** Building applications with modern web technologies, cloud services, and APIs.
+- 🤖 **Applied AI:** Exploring multimodal AI, Generative AI, computer vision, and agentic AI systems.
+- 🚀 **Builder:** Turning ideas into practical prototypes through projects, hackathons, and technical events.
+- 🌱 **Learning:** Strengthening my foundations in algorithms, data structures, backend systems, and software architecture.
 
 ---
 
 ## Currently
 
-- 🔨 **Building & Refining:** [Earth Lens](https://github.com/kailasasiddartha/earthlens-) — expanding automated hazard categorization and real-time mapping.
-- 📚 **Studying:** Core algorithms, data structures, and software architecture fundamentals.
-- 💡 **Exploring:** Multimodal model APIs, Agentic AI architectures, and Edge AI deployment.
-- 🤝 **Open to:** Hackathon collaborations, student developer communities, and open-source contributions.
+- 🔨 **Building:** Earth Lens — working on AI-assisted environmental and infrastructure hazard detection.
+- 📚 **Learning:** Data structures, algorithms, software architecture, and backend development.
+- 🤖 **Exploring:** Multimodal AI, Gemini, agentic AI, and AI-powered applications.
+- 🤝 **Looking for:** Hackathon collaborations, student developer communities, and open-source opportunities.
 
 ---
 
@@ -31,27 +33,31 @@ Student developer building practical applications with AI, software engineering,
 
 ### 🌍 [Earth Lens](https://github.com/kailasasiddartha/earthlens-)
 
-A decentralized, community-driven environmental monitoring Progressive Web App (PWA) that transforms smartphones into hazard sensors. It crowdsources and verifies hyper-local infrastructure risks—such as severe potholes, illegal solid waste dumping, and aquatic/coastal contamination—using automated multimodal AI.
+A multimodal AI framework for detecting and reporting environmental and infrastructure hazards such as potholes, illegal solid-waste dumping, and aquatic/coastal contamination.
 
-`TypeScript` `React` `Google Gemini Flash` `Firebase` `Tailwind CSS` `Google Maps API`
+Built around multimodal AI, geolocation, cloud services, and an interactive web experience.
 
-[Repository](https://github.com/kailasasiddartha/earthlens-) • [Live Demo](https://earthlens-five.vercel.app)
+`TypeScript` `Gemini Flash` `Firebase` `Google Maps` `PWA`
+
+[Repository](https://github.com/kailasasiddartha/earthlens-) · [Live Demo](https://earthlens-five.vercel.app)
+
+> 🏅 **Top 10 — GDGoC GRIET TechSprint**
 
 ---
 
 ### 💰 [FinTeens](https://github.com/kailasasiddartha/FinTeens-App-Demo)
 
-An interactive financial education web platform designed to help teenagers build practical money management skills through gamified learning modules, budgeting simulations, financial quizzes, and virtual trading experiences.
+An interactive financial education experience designed to help teenagers learn about finance through engaging digital experiences.
 
-`JavaScript` `Progressive Web App (PWA)` `HTML5` `CSS3` `Web Storage`
+`JavaScript`
 
-[Repository](https://github.com/kailasasiddartha/FinTeens-App-Demo) • [Live Demo](https://fin-teens-app-demo.vercel.app)
+[Repository](https://github.com/kailasasiddartha/FinTeens-App-Demo) · [Live Demo](https://fin-teens-app-demo.vercel.app)
 
 ---
 
 ### 👻 [GHOST-QUEUE](https://github.com/kailasasiddartha/GHOST-QUEUE)
 
-An exploratory systems repository currently in architectural design and early-stage development.
+An experimental project currently under development.
 
 `In Development`
 
@@ -59,51 +65,90 @@ An exploratory systems repository currently in architectural design and early-st
 
 ---
 
-### 🛡️ [Kavacha](https://github.com/Koushikktech/Kavacha) *(Collaborator)*
+## Open Source & Collaborative Work
 
-Autonomous host defense and human-governed containment toolkit for Linux workloads, designed to detect and surgically neutralize security anomalies in the Linux kernel and session layer.
+### 🛡️ [Kavacha](https://github.com/kailasasiddartha/Kavacha)
 
-`TypeScript` `Linux Security` `Open Source`
+A Linux host-defense and containment toolkit focused on behavioral detection and human-approved security actions.
 
-[Repository](https://github.com/Koushikktech/Kavacha)
+`TypeScript` `Linux` `Security` `Open Source`
+
+[Repository](https://github.com/kailasasiddartha/Kavacha)
+
+*Forked from [Koushikktech/Kavacha](https://github.com/Koushikktech/Kavacha).*
+
+### 🏥 [HealthGrid](https://github.com/kailasasiddartha/HealthGrid)
+
+Open-source work around synthetic healthcare data and clinical cohort exploration.
+
+[Repository](https://github.com/kailasasiddartha/HealthGrid)
+
+*Forked from [Koushikktech/HealthGrid](https://github.com/Koushikktech/HealthGrid).*
+
+---
+
+## Highlights
+
+- 🏅 **GDGoC GRIET TechSprint** — Earth Lens selected in the **Top 10**.
+- 🚀 **Microsoft Launchpad 2025** — Participated in the technical program at Microsoft Hyderabad.
+- 🧪 **COSMOS 2026 / Hawkins Lab** — Hands-on technical workshop covering backend architecture, Firebase, AI agents, and emerging development tools.
+- 🤖 **Lyzr AI Agent Labs** — Explored agentic AI and AI-agent development at DevX Hyderabad.
+- 🥈 **VNR VJIET CONVERGENCE 2K26** — 2nd Place, Software Hackathon.
+- 💻 **NRCM CodeStorm 2K26** — Hackathon participant.
 
 ---
 
 ## Tech Stack
 
 ### Languages
-`Java` `Python` `TypeScript` `JavaScript` `SQL` `HTML5` `CSS3`
 
-### Frontend & Web
-`React` `Vite` `Tailwind CSS` `Radix UI` `Progressive Web Apps (PWA)`
+`Python` `Java` `JavaScript` `TypeScript` `C/C++`
 
-### Backend & Cloud
-`Firebase (Firestore, Storage, Cloud Functions)` `Supabase` `Node.js` `REST APIs`
+### Web & Application Development
 
-### AI & Tools
-`Google Gemini API (Multimodal)` `Git` `GitHub` `VS Code` `Vercel`
+`HTML` `CSS` `JavaScript` `React` `PWA`
 
----
+### AI & Emerging Technologies
 
-## Achievements
+`Generative AI` `Gemini` `Multimodal AI` `Agentic AI`
 
-- 🏆 **GDGoC GRIET TechSprint** — Recognized for **Earth Lens**, a multimodal AI solution for public infrastructure and environmental hazard detection.
-- 🚀 **Microsoft Launchpad 2025** — Selected participant focusing on emerging AI capabilities, cloud tools, and technical problem-solving.
-- 💡 **Active Hackathon Competitor** — Designing and shipping functional prototypes under fast-paced hackathon environments.
+### Cloud & Backend
+
+`Firebase` `Firestore` `Cloud Functions` `REST APIs`
+
+### Tools
+
+`Git` `GitHub` `VS Code` `Vercel`
 
 ---
 
 ## Education
 
 **Gokaraju Rangaraju Institute of Engineering and Technology (GRIET)**  
-*Bachelor of Technology (B.Tech)* · 2025 – 2029
+Bachelor of Technology (B.Tech) · 2025–2029
+
+---
+
+## GitHub Activity
+
+I build, experiment, and learn in public.
+
+<p align="center">
+  <a href="https://github.com/kailasasiddartha">
+    <img src="https://github-readme-stats.vercel.app/api?username=kailasasiddartha&show_icons=true&hide_border=true&rank_icon=github&theme=transparent" alt="Siddartha's GitHub stats" />
+  </a>
+</p>
 
 ---
 
 ## Let's Connect
 
-Feel free to connect or reach out for collaborations and hackathons:
+I'm always open to interesting projects, hackathons, technical collaborations, and learning opportunities.
 
-- 💼 **LinkedIn:** [linkedin.com/in/siddarthakailasa](https://www.linkedin.com/in/siddarthakailasa)
-- 🐙 **GitHub:** [github.com/kailasasiddartha](https://github.com/kailasasiddartha)
-- ✉️ **Email:** [kailasasiddartha@gmail.com](mailto:kailasasiddartha@gmail.com)
+<p align="left">
+  <a href="https://www.linkedin.com/in/siddarthakailasa">LinkedIn</a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/kailasasiddartha">GitHub</a>
+  &nbsp;·&nbsp;
+  <a href="mailto:kailasasiddartha@gmail.com">Email</a>
+</p>
