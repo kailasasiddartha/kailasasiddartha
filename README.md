@@ -3,7 +3,7 @@
 Student developer building practical applications with AI, software engineering, and modern web technologies.
 
 <p align="left">
-  <img src="./assets/siddartha-coding.gif" width="160" alt="Siddartha Coding Animation" />
+  <img src="./assets/siddartha-coding.gif" width="380" alt="Siddartha Coding Animation" />
 </p>
 
 ---
