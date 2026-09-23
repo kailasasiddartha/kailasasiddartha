@@ -1,64 +1,121 @@
 <table>
   <tr>
-    <td valign="middle" width="58%">
-      <h1>Hi, I'm Siddartha Kailasa 👋</h1>
+    <td valign="middle" width="60%">
+      <p><code>BUILD · LEARN · CREATE · REPEAT</code></p>
+      <h1>Hi, I’m Siddartha Kailasa 👋</h1>
       <p><strong>Student Developer · AI/ML · Web Applications · Agentic AI · Hackathons</strong></p>
-      <p>Exploring ideas. Building projects. Learning every day.</p>
+      <p>Building practical technology, learning continuously, and turning ideas into solutions that make a real impact.</p>
       <p>
-        <a href="https://github.com/kailasasiddartha"><strong>GitHub</strong></a> &nbsp;·&nbsp;
-        <a href="https://www.linkedin.com/in/siddarthakailasa"><strong>LinkedIn</strong></a> &nbsp;·&nbsp;
-        <a href="mailto:kailasasiddartha@gmail.com"><strong>Email</strong></a>
+        <a href="https://github.com/kailasasiddartha">
+          <img src="https://raw.githubusercontent.com/tandpfun/skill-icons/main/icons/Github-Dark.svg" width="16" height="16" valign="middle" alt="GitHub" /> <strong>GitHub</strong>
+        </a>
+        &nbsp;&nbsp;
+        <a href="https://www.linkedin.com/in/siddarthakailasa">
+          <img src="https://raw.githubusercontent.com/tandpfun/skill-icons/main/icons/LinkedIn.svg" width="16" height="16" valign="middle" alt="LinkedIn" /> <strong>LinkedIn</strong>
+        </a>
+        &nbsp;&nbsp;
+        <a href="mailto:kailasasiddartha@gmail.com">
+          <img src="https://raw.githubusercontent.com/tandpfun/skill-icons/main/icons/Gmail-Dark.svg" width="16" height="16" valign="middle" alt="Email" /> <strong>Email</strong>
+        </a>
       </p>
     </td>
-    <td valign="middle" align="center" width="42%">
-      <img src="./assets/siddartha-coding-transparent.gif" width="300" alt="Siddartha coding animation" />
+    <td valign="middle" align="center" width="40%">
+      <img src="./assets/siddartha-coding-transparent.gif" width="300" alt="Siddartha Coding Animation" />
     </td>
+  </tr>
+</table>
+
+<br />
+
+<table>
+  <tr>
+    <td align="left"><h2>Featured Projects</h2></td>
+    <td align="right"><a href="https://github.com/kailasasiddartha?tab=repositories"><strong>View all →</strong></a></td>
   </tr>
 </table>
 
 <table>
   <tr>
-    <td valign="top" width="50%">
-      <h3>Featured Projects</h3>
-      <h4>🌍 <a href="https://github.com/kailasasiddartha/earthlens-">Earth Lens</a></h4>
-      <p>A multimodal AI framework for detecting and reporting environmental and infrastructure hazards such as potholes, illegal solid-waste dumping, and aquatic/coastal contamination.</p>
-      <p><code>TypeScript</code> · <code>Gemini Flash</code> · <code>Firebase</code> · <code>Google Maps</code> · <code>PWA</code></p>
+    <td width="33.3%" valign="top">
+      <a href="https://github.com/kailasasiddartha/earthlens-">
+        <img src="./assets/project-earthlens.png" width="100%" alt="Earth Lens" />
+      </a>
+      <h3>Earth Lens</h3>
+      <p>Multimodal AI for environmental and infrastructure hazards.</p>
       <p>
-        <a href="https://github.com/kailasasiddartha/earthlens-">Repository</a> · 
+        <code>TypeScript</code> <code>Firebase</code> <code>Maps</code>
+      </p>
+      <p>
+        <a href="https://github.com/kailasasiddartha/earthlens-">Repository</a> &nbsp;·&nbsp; 
         <a href="https://earthlens-five.vercel.app">Live Demo</a>
       </p>
       <blockquote>
         🏅 <strong>Top 10 — GDGoC GRIET TechSprint</strong>
       </blockquote>
-      <hr />
-      <h4>💰 <a href="https://github.com/kailasasiddartha/FinTeens-App-Demo">FinTeens</a></h4>
-      <p>An interactive financial education experience designed to help teenagers learn about finance through engaging digital experiences.</p>
-      <p><code>JavaScript</code></p>
+    </td>
+    <td width="33.3%" valign="top">
+      <a href="https://github.com/kailasasiddartha/FinTeens-App-Demo">
+        <img src="./assets/project-finteens.png" width="100%" alt="FinTeens" />
+      </a>
+      <h3>FinTeens</h3>
+      <p>Financial education for teenagers through interactive experiences.</p>
       <p>
-        <a href="https://github.com/kailasasiddartha/FinTeens-App-Demo">Repository</a> · 
+        <code>JavaScript</code> <code>PWA</code>
+      </p>
+      <p>
+        <a href="https://github.com/kailasasiddartha/FinTeens-App-Demo">Repository</a> &nbsp;·&nbsp; 
         <a href="https://fin-teens-app-demo.vercel.app">Live Demo</a>
       </p>
-      <hr />
-      <h4>👻 <a href="https://github.com/kailasasiddartha/GHOST-QUEUE">GHOST-QUEUE</a></h4>
-      <p>An experimental project currently under development.</p>
-      <p><code>In Development</code></p>
-      <p><a href="https://github.com/kailasasiddartha/GHOST-QUEUE">Repository</a></p>
     </td>
-    <td valign="top" width="50%">
-      <h3>Open Source &amp; Collaborative Work</h3>
-      <h4>🛡️ <a href="https://github.com/kailasasiddartha/Kavacha">Kavacha</a></h4>
-      <p>A Linux host-defense and containment toolkit focused on behavioral detection and human-approved security actions.</p>
-      <p><code>TypeScript</code> · <code>Linux</code> · <code>Security</code> · <code>Open Source</code></p>
-      <p><a href="https://github.com/kailasasiddartha/Kavacha">Repository</a></p>
-      <p><em>Forked from <a href="https://github.com/Koushikktech/Kavacha">Koushikktech/Kavacha</a>.</em></p>
-      <hr />
-      <h4>🏥 <a href="https://github.com/kailasasiddartha/HealthGrid">HealthGrid</a></h4>
-      <p>Open-source work around synthetic healthcare data and clinical cohort exploration.</p>
-      <p><a href="https://github.com/kailasasiddartha/HealthGrid">Repository</a></p>
-      <p><em>Forked from <a href="https://github.com/Koushikktech/HealthGrid">Koushikktech/HealthGrid</a>.</em></p>
+    <td width="33.3%" valign="top">
+      <a href="https://github.com/kailasasiddartha/GHOST-QUEUE">
+        <img src="./assets/project-ghostqueue.svg" width="100%" alt="GHOST-QUEUE" />
+      </a>
+      <h3>GHOST-QUEUE</h3>
+      <p>An experimental project currently under development.</p>
+      <p>
+        <code>In Development</code>
+      </p>
+      <p>
+        <a href="https://github.com/kailasasiddartha/GHOST-QUEUE">Repository</a>
+      </p>
     </td>
   </tr>
 </table>
+
+<br />
+
+<table>
+  <tr>
+    <td align="left" colspan="2"><h2>Open Source &amp; Collaborative Work</h2></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🛡️ <a href="https://github.com/kailasasiddartha/Kavacha">Kavacha</a></h3>
+      <p>A Linux host-defense and containment toolkit focused on behavioral detection and human-approved security actions.</p>
+      <p>
+        <code>TypeScript</code> <code>Linux</code> <code>Security</code>
+      </p>
+      <p>
+        <a href="https://github.com/kailasasiddartha/Kavacha">Repository</a><br />
+        <small><em>Forked from <a href="https://github.com/Koushikktech/Kavacha">Koushikktech/Kavacha</a></em></small>
+      </p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🏥 <a href="https://github.com/kailasasiddartha/HealthGrid">HealthGrid</a></h3>
+      <p>Open-source work around synthetic healthcare data and clinical cohort exploration.</p>
+      <p>
+        <code>TypeScript</code> <code>Healthcare AI</code> <code>Open Source</code>
+      </p>
+      <p>
+        <a href="https://github.com/kailasasiddartha/HealthGrid">Repository</a><br />
+        <small><em>Forked from <a href="https://github.com/Koushikktech/HealthGrid">Koushikktech/HealthGrid</a></em></small>
+      </p>
+    </td>
+  </tr>
+</table>
+
+<br />
 
 <table>
   <tr>
@@ -89,10 +146,21 @@
   </tr>
 </table>
 
-<h2>Let's Connect</h2>
+<br />
 
-<p>
-  <a href="https://github.com/kailasasiddartha"><strong>GitHub</strong></a> &nbsp;·&nbsp;
-  <a href="https://www.linkedin.com/in/siddarthakailasa"><strong>LinkedIn</strong></a> &nbsp;·&nbsp;
-  <a href="mailto:kailasasiddartha@gmail.com"><strong>Email</strong></a>
-</p>
+<div align="center">
+  <h2>Let's Connect</h2>
+  <p>
+    <a href="https://github.com/kailasasiddartha">
+      <img src="https://raw.githubusercontent.com/tandpfun/skill-icons/main/icons/Github-Dark.svg" width="16" height="16" valign="middle" alt="GitHub" /> <strong>GitHub</strong>
+    </a>
+    &nbsp;&nbsp;·&nbsp;&nbsp;
+    <a href="https://www.linkedin.com/in/siddarthakailasa">
+      <img src="https://raw.githubusercontent.com/tandpfun/skill-icons/main/icons/LinkedIn.svg" width="16" height="16" valign="middle" alt="LinkedIn" /> <strong>LinkedIn</strong>
+    </a>
+    &nbsp;&nbsp;·&nbsp;&nbsp;
+    <a href="mailto:kailasasiddartha@gmail.com">
+      <img src="https://raw.githubusercontent.com/tandpfun/skill-icons/main/icons/Gmail-Dark.svg" width="16" height="16" valign="middle" alt="Email" /> <strong>Email</strong>
+    </a>
+  </p>
+</div>
