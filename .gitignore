@@ -1,0 +1,9 @@
+# Portfolio web application (maintained in its own repo / deployed separately)
+siddartha-s-digital-canvas-main/
+*.zip
+
+# Temporary files
+*.tmp
+*.log
+scratch/
+.system_generated/
