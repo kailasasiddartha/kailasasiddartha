@@ -26,7 +26,7 @@
 
 <!-- HIGHLIGHTS & EDUCATION BENTO -->
 <p>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/bento-bottom-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/bento-bottom-light.svg" /><img alt="Highlights & Education" src="./assets/bento-bottom-dark.svg" width="100%" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/bento-highlights-edu-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/bento-highlights-edu-light.svg" /><img alt="Highlights & Education" src="./assets/bento-highlights-edu-dark.svg" width="100%" /></picture>
 </p>
 
 <sub>© 2026 Siddartha Kailasa · <a href="https://siddarthakailasa.me">siddarthakailasa.me</a> · <a href="https://github.com/kailasasiddartha?tab=repositories">All repositories ↗</a> · Hyderabad, India</sub>
