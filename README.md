@@ -4,10 +4,10 @@
 <a href="https://siddarthakailasa.me"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/bento-hero-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/bento-hero-light.svg" /><img alt="Siddartha Kailasa — Student Developer" src="./assets/bento-hero-dark.svg" width="100%" /></picture></a>
 
 <p>
-  <a href="https://siddarthakailasa.me"><img src="https://img.shields.io/badge/Portfolio-siddarthakailasa.me-0284c7?style=flat-square&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
-  <a href="https://github.com/kailasasiddartha"><img src="https://img.shields.io/badge/GitHub-kailasasiddartha-161b22?style=flat-square&logo=github&logoColor=white" alt="GitHub" /></a>
-  <a href="https://www.linkedin.com/in/siddarthakailasa"><img src="https://img.shields.io/badge/LinkedIn-siddarthakailasa-161b22?style=flat-square&logo=linkedin&logoColor=38bdf8" alt="LinkedIn" /></a>
-  <a href="mailto:kailasasiddartha@gmail.com"><img src="https://img.shields.io/badge/Email-kailasasiddartha%40gmail.com-161b22?style=flat-square&logo=gmail&logoColor=e6edf3" alt="Email" /></a>
+  <a href="https://siddarthakailasa.me"><img src="https://img.shields.io/badge/Portfolio-siddarthakailasa.me-0891b2?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
+  <a href="https://github.com/kailasasiddartha"><img src="https://img.shields.io/badge/GitHub-kailasasiddartha-171f2e?style=for-the-badge&logo=github&logoColor=22d3ee" alt="GitHub" /></a>
+  <a href="https://www.linkedin.com/in/siddarthakailasa"><img src="https://img.shields.io/badge/LinkedIn-siddarthakailasa-171f2e?style=for-the-badge&logo=linkedin&logoColor=a78bfa" alt="LinkedIn" /></a>
+  <a href="mailto:kailasasiddartha@gmail.com"><img src="https://img.shields.io/badge/Email-kailasasiddartha%40gmail.com-171f2e?style=for-the-badge&logo=gmail&logoColor=34d399" alt="Email" /></a>
 </p>
 
 <!-- FEATURED PROJECTS BENTO (3-ACROSS, LIVE URLS INSIDE BOXES) -->

@@ -1,39 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="290" height="240" viewBox="0 0 290 240" role="img" aria-label="GHOST-QUEUE">
+<svg xmlns="http://www.w3.org/2000/svg" width="290" height="242" viewBox="0 0 290 242" role="img" aria-label="GHOST-QUEUE">
   <defs>
-    <linearGradient id="pg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#ede9fe"/>
-      <stop offset="100%" stop-color="#e0f2fe"/>
+    <linearGradient id="cb" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
     </linearGradient>
-    <clipPath id="bannerClip">
-      <rect x="16" y="16" width="258" height="84" rx="12"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ede9fe"/>
+      <stop offset="100%" stop-color="#fce7f3"/>
+    </linearGradient>
+    <radialGradient id="bGlow" cx="78%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#db2777" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#db2777" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="bClip">
+      <rect x="15" y="15" width="260" height="86" rx="13"/>
+    </clipPath>
+    <clipPath id="cardClip">
+      <rect x="0.5" y="0.5" width="289" height="241" rx="20"/>
     </clipPath>
   </defs>
 
-  <rect x="0.5" y="0.5" width="289" height="239" rx="18" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+  <g clip-path="url(#cardClip)">
+    <rect x="0.5" y="0.5" width="289" height="241" rx="20" fill="url(#cb)"/>
+    <rect x="0" y="0" width="290" height="3" fill="#db2777" opacity="0.72"/>
+  </g>
+  <rect x="0.5" y="0.5" width="289" height="241" rx="20" fill="none" stroke="#dbe4ee" stroke-width="1"/>
+  <line x1="20" y1="1.5" x2="270" y2="1.5" stroke="rgba(255,255,255,0.9)" stroke-width="1"/>
 
-  <!-- Gradient Banner -->
-  <rect x="16" y="16" width="258" height="84" rx="12" fill="url(#pg)" stroke="#e5e9ee" stroke-width="1"/>
-  <g clip-path="url(#bannerClip)">
+  <!-- Jewel Banner -->
+  <g clip-path="url(#bClip)">
+    <rect x="15" y="15" width="260" height="86" rx="13" fill="url(#bg)"/>
+    <rect x="15" y="15" width="260" height="86" fill="url(#bGlow)"/>
     
-      <rect x="176" y="22" width="76" height="12" rx="4" fill="#8250df" fill-opacity="0.25"/>
-      <rect x="184" y="38" width="68" height="12" rx="4" fill="#8250df" fill-opacity="0.40"/>
-      <rect x="192" y="54" width="60" height="12" rx="4" fill="#0284c7" fill-opacity="0.45"/>
-      <circle cx="242" cy="28" r="2.5" fill="#8250df"/>
-      <circle cx="242" cy="44" r="2.5" fill="#0284c7"/>
+      <rect x="176" y="21" width="76" height="13" rx="4.5" fill="#7c3aed" fill-opacity="0.30" stroke="#7c3aed" stroke-opacity="0.35" stroke-width="0.8"/>
+      <rect x="184" y="39" width="68" height="13" rx="4.5" fill="#db2777" fill-opacity="0.28" stroke="#db2777" stroke-opacity="0.35" stroke-width="0.8"/>
+      <rect x="192" y="57" width="60" height="13" rx="4.5" fill="#0284c7" fill-opacity="0.28" stroke="#0284c7" stroke-opacity="0.35" stroke-width="0.8"/>
+      <circle cx="242" cy="27.5" r="2.8" fill="#7c3aed"/>
+      <circle cx="242" cy="45.5" r="2.8" fill="#db2777"/>
+      <circle cx="242" cy="63.5" r="2.8" fill="#0284c7"/>
     
   </g>
-  <text x="28" y="85" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#8250df">LAB</text>
-  <rect x="228" y="70" width="36" height="22" rx="7" fill="#ffffff" stroke="#e5e9ee" stroke-width="1"/><text x="246.0" y="84.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="500" fill="#8250df">WIP</text>
+  <rect x="15" y="15" width="260" height="86" rx="13" fill="none" stroke="rgba(124,58,237,0.28)" stroke-width="1"/>
+  <text x="27" y="86" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="0.9" fill="#db2777">LAB</text>
+  <rect x="229" y="70" width="35" height="22" rx="11" fill="rgba(124,58,237,0.10)" stroke="rgba(124,58,237,0.28)" stroke-width="1"/><text x="246.5" y="84.3" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="9.5" font-weight="600" fill="#7c3aed">WIP</text>
 
   <!-- Copy -->
-  <text x="20" y="124" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#1f2328">GHOST-QUEUE</text>
-  <text x="20" y="144" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">Experimental project currently</text>
-  <text x="20" y="161" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">under active development.</text>
-  <text x="20" y="186" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#6e7781">JavaScript · In Development</text>
+  <text x="20" y="125" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="16.5" font-weight="800" letter-spacing="-0.2" fill="#0f172a">GHOST-QUEUE</text>
+  <text x="20" y="145" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Experimental project currently</text>
+  <text x="20" y="162" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12" fill="#475569">under active development.</text>
+  <text x="20" y="187" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#64748b">JavaScript · In Development</text>
 
   <!-- Live Website / Upstream Footer -->
-  <line x1="20" y1="200" x2="270" y2="200" stroke="#e5e9ee" stroke-width="1"/>
-  <circle cx="25" cy="218" r="3" fill="#8250df"/>
-  <text x="34" y="222" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="500" fill="#0969da">ghost-queue-4ddef.web.app</text>
-  <text x="270" y="222" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#0969da">↗</text>
+  <line x1="20" y1="201" x2="270" y2="201" stroke="#e6edf5" stroke-width="1"/>
+  <circle cx="25" cy="219" r="3" fill="#7c3aed"/>
+  <text x="34" y="223" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10" font-weight="500" fill="#0284c7">ghost-queue-4ddef.web.app</text>
+  <text x="270" y="223" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" fill="#db2777">↗</text>
 </svg>
