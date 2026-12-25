@@ -31,7 +31,7 @@
     <img alt="Earth Lens — Multimodal AI for environmental and infrastructure hazards" src="./assets/bento-earthlens-dark.svg" width="32%" />
   </picture>
 </a>&nbsp;
-<a href="https://github.com/kailasasiddartha/FinTeens-App-Demo">
+<a href="https://github.com/kailasasiddartha/FinTeens">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-finteens-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/bento-finteens-light.svg" />
@@ -50,7 +50,9 @@
   <sub>
     <a href="https://earthlens-five.vercel.app">Earth Lens Live ↗</a>
     &nbsp;&nbsp;·&nbsp;&nbsp;
-    <a href="https://fin-teens-app-demo.vercel.app">FinTeens Live ↗</a>
+    <a href="https://kailasasiddartha.github.io/FinTeens/">FinTeens Live ↗</a>
+    &nbsp;&nbsp;·&nbsp;&nbsp;
+    <a href="https://ghost-queue-4ddef.web.app/">GHOST-QUEUE Live ↗</a>
     &nbsp;&nbsp;·&nbsp;&nbsp;
     <a href="https://github.com/kailasasiddartha?tab=repositories">View all repositories ↗</a>
   </sub>
@@ -58,21 +60,40 @@
 
 <br />
 
-<!-- OPEN SOURCE & COLLABORATIVE WORK BENTO (2-ACROSS, ZERO TABLE BORDERS) -->
+<!-- OPEN SOURCE & COLLABORATIVE WORK BENTO (3-ACROSS, ZERO TABLE BORDERS) -->
 <a href="https://github.com/kailasasiddartha/Kavacha">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-kavacha-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/bento-kavacha-light.svg" />
-    <img alt="Kavacha — Linux host-defense and containment toolkit" src="./assets/bento-kavacha-dark.svg" width="49%" />
+    <img alt="Kavacha — Linux host-defense and containment toolkit" src="./assets/bento-kavacha-dark.svg" width="32%" />
   </picture>
 </a>&nbsp;
 <a href="https://github.com/kailasasiddartha/HealthGrid">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-healthgrid-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/bento-healthgrid-light.svg" />
-    <img alt="HealthGrid — Synthetic healthcare data and clinical cohort exploration" src="./assets/bento-healthgrid-dark.svg" width="49%" />
+    <img alt="HealthGrid — Synthetic healthcare data and clinical cohort exploration" src="./assets/bento-healthgrid-dark.svg" width="32%" />
+  </picture>
+</a>&nbsp;
+<a href="https://github.com/kailasasiddartha/AAVARTA">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/bento-aavarta-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/bento-aavarta-light.svg" />
+    <img alt="AAVARTA — Coastal Mission Observatory with Three.js and GPU drift model" src="./assets/bento-aavarta-dark.svg" width="32%" />
   </picture>
 </a>
+
+<p>
+  <sub>
+    <a href="https://health-grid-smoky.vercel.app">HealthGrid Live ↗</a>
+    &nbsp;&nbsp;·&nbsp;&nbsp;
+    <a href="https://github.com/Koushikktech/Kavacha">Kavacha Upstream ↗</a>
+    &nbsp;&nbsp;·&nbsp;&nbsp;
+    <a href="https://github.com/Koushikktech/HealthGrid">HealthGrid Upstream ↗</a>
+    &nbsp;&nbsp;·&nbsp;&nbsp;
+    <a href="https://github.com/Koushikktech/TechHorizon">AAVARTA Upstream ↗</a>
+  </sub>
+</p>
 
 <br />
 <br />
