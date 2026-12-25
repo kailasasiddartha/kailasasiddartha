@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="214" height="40" viewBox="0 0 214 40" role="img" aria-label="siddarthakailasa.me">
+  <defs>
+    <linearGradient id="pbg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#171f2e"/>
+      <stop offset="100%" stop-color="#0f1520"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="213" height="39" rx="12" fill="url(#pbg)" stroke="rgba(34,211,238,0.34)" stroke-width="1"/>
+  <rect x="1" y="1" width="212" height="38" rx="11.5" fill="rgba(34,211,238,0.13)" opacity="0.45"/>
+  <g transform="translate(14, 11)">
+    <circle cx="9" cy="9" r="7.5" fill="none" stroke="#22d3ee" stroke-width="1.6"/><ellipse cx="9" cy="9" rx="3.5" ry="7.5" fill="none" stroke="#22d3ee" stroke-width="1.3"/><line x1="1.8" y1="9" x2="16.2" y2="9" stroke="#22d3ee" stroke-width="1.3"/>
+  </g>
+  <text x="40" y="24.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#f1f5f9">siddarthakailasa.me</text>
+  <text x="198" y="24.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" font-weight="700" fill="#22d3ee">↗</text>
+</svg>

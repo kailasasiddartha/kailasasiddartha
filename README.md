@@ -4,10 +4,10 @@
 <a href="https://siddarthakailasa.me"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/bento-hero-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/bento-hero-light.svg" /><img alt="Siddartha Kailasa — Student Developer" src="./assets/bento-hero-dark.svg" width="100%" /></picture></a>
 
 <p>
-  <a href="https://siddarthakailasa.me"><img src="https://img.shields.io/badge/Portfolio-siddarthakailasa.me-0891b2?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
-  <a href="https://github.com/kailasasiddartha"><img src="https://img.shields.io/badge/GitHub-kailasasiddartha-171f2e?style=for-the-badge&logo=github&logoColor=22d3ee" alt="GitHub" /></a>
-  <a href="https://www.linkedin.com/in/siddarthakailasa"><img src="https://img.shields.io/badge/LinkedIn-siddarthakailasa-171f2e?style=for-the-badge&logo=linkedin&logoColor=a78bfa" alt="LinkedIn" /></a>
-  <a href="mailto:kailasasiddartha@gmail.com"><img src="https://img.shields.io/badge/Email-kailasasiddartha%40gmail.com-171f2e?style=for-the-badge&logo=gmail&logoColor=34d399" alt="Email" /></a>
+  <a href="https://siddarthakailasa.me"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/pill-portfolio-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/pill-portfolio-light.svg" /><img alt="Portfolio — siddarthakailasa.me" src="./assets/pill-portfolio-dark.svg" width="24%" /></picture></a>
+  <a href="https://github.com/kailasasiddartha"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/pill-github-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/pill-github-light.svg" /><img alt="GitHub — kailasasiddartha" src="./assets/pill-github-dark.svg" width="24%" /></picture></a>
+  <a href="https://www.linkedin.com/in/siddarthakailasa"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/pill-linkedin-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/pill-linkedin-light.svg" /><img alt="LinkedIn — siddarthakailasa" src="./assets/pill-linkedin-dark.svg" width="24%" /></picture></a>
+  <a href="mailto:kailasasiddartha@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/pill-email-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/pill-email-light.svg" /><img alt="Email — kailasasiddartha@gmail.com" src="./assets/pill-email-dark.svg" width="24%" /></picture></a>
 </p>
 
 <!-- FEATURED PROJECTS BENTO (3-ACROSS, LIVE URLS INSIDE BOXES) -->
