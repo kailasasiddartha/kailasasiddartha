@@ -19,9 +19,9 @@
 
 <!-- OPEN SOURCE & COLLABORATIVE WORK -->
 <p>
-  <a href="https://github.com/kailasasiddartha/Kavacha"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cover-kavacha-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/cover-kavacha-light.svg" /><img alt="Kavacha — Linux host-defense and containment toolkit" src="./assets/cover-kavacha-dark.svg" width="32.5%" /></picture></a>
+  <a href="https://github.com/kailasasiddartha/Kavacha"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/art-kavacha-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/art-kavacha-light.svg" /><img alt="Kavacha — Linux host-defense and containment toolkit" src="./assets/art-kavacha-dark.svg" width="32.5%" /></picture></a>
   <a href="https://health-grid-smoky.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/proj-healthgrid-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/proj-healthgrid-light.svg" /><img alt="HealthGrid — health-grid-smoky.vercel.app" src="./assets/proj-healthgrid-dark.svg" width="32.5%" /></picture></a>
-  <a href="https://github.com/kailasasiddartha/AAVARTA"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/cover-aavarta-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/cover-aavarta-light.svg" /><img alt="AAVARTA — Coastal Mission Observatory" src="./assets/cover-aavarta-dark.svg" width="32.5%" /></picture></a>
+  <a href="https://github.com/kailasasiddartha/AAVARTA"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/art-aavarta-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/art-aavarta-light.svg" /><img alt="AAVARTA — Coastal Mission Observatory" src="./assets/art-aavarta-dark.svg" width="32.5%" /></picture></a>
 </p>
 
 <!-- HIGHLIGHTS & EDUCATION -->
