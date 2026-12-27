@@ -509,14 +509,13 @@ def build_honors_edu(t: dict) -> str:
         ("GDGoC GRIET TechSprint", "TOP 10 / 75+", "brass"),
         ("CodeStorm 2K26 · Study Learn AI", "CONCEPT COMICS", "neutral"),
         ("SIH 2026 · Kavacha (Klytos)", "INTERNAL", "neutral"),
-        ("Hack'Ober 2026 · GDGoC GRIET", "ORGANISING", "neutral"),
         ("Tech Horizon 2.0 · DevFest '26", "2026", "neutral"),
     ]
     rows = []
     for i, (name, badge, kind) in enumerate(wins):
-        y = 66 + i * 28
+        y = 69 + i * 28.5
         if i > 0:
-            rows.append(f'<line x1="24" y1="{y - 17.5}" x2="478" y2="{y - 17.5}" stroke="{t["divider"]}" stroke-width="1"/>')
+            rows.append(f'<line x1="24" y1="{y - 18}" x2="478" y2="{y - 18}" stroke="{t["divider"]}" stroke-width="1"/>')
         if kind == "accent":
             b_fg, b_bg, b_bd = t["accent_ink"], t["accent"], t["accent"]
         elif kind == "brass":
@@ -540,9 +539,9 @@ def build_honors_edu(t: dict) -> str:
     bar_w = 274
     fill_w = int(round(bar_w * frac))
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="258" viewBox="0 0 900 258" role="img" aria-label="Highlights, Recognition &amp; Education">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="238" viewBox="0 0 900 238" role="img" aria-label="Highlights, Recognition &amp; Education">
   <!-- Left Plate: Highlights -->
-  <rect x="0.5" y="0.5" width="501" height="257" rx="14" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="501" height="237" rx="14" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1"/>
   <line x1="16" y1="1.5" x2="486" y2="1.5" stroke="{t['bevel']}" stroke-width="1"/>
   <rect x="24" y="19" width="3" height="11" rx="1.5" fill="{t['brass']}"/>
   <text x="34" y="28.5" font-family="{FONT_MONO}" font-size="10" font-weight="600" letter-spacing="1.2" fill="{t['subtle']}">HIGHLIGHTS &amp; RECOGNITION</text>
@@ -550,31 +549,31 @@ def build_honors_edu(t: dict) -> str:
   {"".join(rows)}
 
   <!-- Right Plate: Education -->
-  <rect x="515.5" y="0.5" width="384" height="257" rx="14" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1"/>
+  <rect x="515.5" y="0.5" width="384" height="237" rx="14" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1"/>
   <line x1="531" y1="1.5" x2="884" y2="1.5" stroke="{t['bevel']}" stroke-width="1"/>
   <rect x="539" y="19" width="3" height="11" rx="1.5" fill="{t['accent']}"/>
   <text x="549" y="28.5" font-family="{FONT_MONO}" font-size="10" font-weight="600" letter-spacing="1.2" fill="{t['subtle']}">EDUCATION</text>
   <line x1="539" y1="41" x2="876" y2="41" stroke="{t['divider']}" stroke-width="1"/>
 
-  <rect x="539" y="64" width="62" height="62" rx="12" fill="{t['logo_bg']}" stroke="{t['logo_b']}" stroke-width="1"/>
-  <clipPath id="logoClip"><rect x="543" y="68" width="54" height="54" rx="9"/></clipPath>
-  <image href="{logo_uri}" x="543" y="68" width="54" height="54" preserveAspectRatio="xMidYMid meet" clip-path="url(#logoClip)"/>
+  <rect x="539" y="58" width="60" height="60" rx="12" fill="{t['logo_bg']}" stroke="{t['logo_b']}" stroke-width="1"/>
+  <clipPath id="logoClip"><rect x="543" y="62" width="52" height="52" rx="9"/></clipPath>
+  <image href="{logo_uri}" x="543" y="62" width="52" height="52" preserveAspectRatio="xMidYMid meet" clip-path="url(#logoClip)"/>
 
-  <text x="615" y="84" font-family="{FONT_SANS}" font-size="18.5" font-weight="800" letter-spacing="-0.3" fill="{t['text']}">GRIET</text>
-  <text x="615" y="103" font-family="{FONT_SANS}" font-size="12" fill="{t['muted']}">Gokaraju Rangaraju Institute of</text>
-  <text x="615" y="119" font-family="{FONT_SANS}" font-size="12" fill="{t['muted']}">Engineering &amp; Technology</text>
+  <text x="613" y="77" font-family="{FONT_SANS}" font-size="18" font-weight="800" letter-spacing="-0.3" fill="{t['text']}">GRIET</text>
+  <text x="613" y="96" font-family="{FONT_SANS}" font-size="11.8" fill="{t['muted']}">Gokaraju Rangaraju Institute of</text>
+  <text x="613" y="112" font-family="{FONT_SANS}" font-size="11.8" fill="{t['muted']}">Engineering &amp; Technology</text>
 
   <!-- Recessed Degree Block -->
-  <rect x="539" y="146" width="337" height="46" rx="9" fill="{t['well']}" stroke="{t['divider']}" stroke-width="1"/>
-  <text x="553" y="166" font-family="{FONT_SANS}" font-size="12.2" font-weight="600" fill="{t['text']}">B.Tech · CSE (AI &amp; ML)</text>
-  <text x="553" y="182" font-family="{FONT_MONO}" font-size="9.5" fill="{t['subtle']}">Hyderabad, India  ·  GDGoC GRIET</text>
+  <rect x="539" y="134" width="337" height="44" rx="9" fill="{t['well']}" stroke="{t['divider']}" stroke-width="1"/>
+  <text x="553" y="153" font-family="{FONT_SANS}" font-size="12" font-weight="600" fill="{t['text']}">B.Tech · CSE (AI &amp; ML)</text>
+  <text x="553" y="169" font-family="{FONT_MONO}" font-size="9.5" fill="{t['subtle']}">Hyderabad, India  ·  GDGoC GRIET</text>
 
   <!-- Degree Progress Rail -->
-  <text x="539" y="218" font-family="{FONT_MONO}" font-size="9.5" fill="{t['subtle']}">2025</text>
-  <rect x="572" y="211" width="{bar_w}" height="6" rx="3" fill="{t['well']}" stroke="{t['divider']}" stroke-width="0.8"/>
-  <rect x="572" y="211" width="{fill_w}" height="6" rx="3" fill="{t['accent']}"/>
-  <text x="876" y="218" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" fill="{t['subtle']}">2029</text>
-  <text x="709" y="236" text-anchor="middle" font-family="{FONT_MONO}" font-size="9" fill="{t['subtle']}">{int(round(frac * 100))}% through undergraduate degree</text>
+  <text x="539" y="202" font-family="{FONT_MONO}" font-size="9.5" fill="{t['subtle']}">2025</text>
+  <rect x="572" y="195" width="{bar_w}" height="6" rx="3" fill="{t['well']}" stroke="{t['divider']}" stroke-width="0.8"/>
+  <rect x="572" y="195" width="{fill_w}" height="6" rx="3" fill="{t['accent']}"/>
+  <text x="876" y="202" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" fill="{t['subtle']}">2029</text>
+  <text x="709" y="220" text-anchor="middle" font-family="{FONT_MONO}" font-size="9" fill="{t['subtle']}">{int(round(frac * 100))}% through undergraduate degree</text>
 </svg>'''
 
 
@@ -635,7 +634,7 @@ def generate_all(stats: dict) -> int:
 
         save(f"arc-timeline-{mode}.svg", build_timeline(t))
         save(f"activity-rhythm-{mode}.svg", build_rhythm(stats, t))
-        save(f"awards-edu-{mode}.svg", build_honors_edu(t))
+        save(f"honors-card-{mode}.svg", build_honors_edu(t))
 
     return len(list(OUT_DIR.glob("*.svg")))
 

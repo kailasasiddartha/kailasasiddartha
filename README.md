@@ -59,7 +59,7 @@
 
 <!-- HIGHLIGHTS & EDUCATION -->
 <p>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/awards-edu-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/awards-edu-light.svg" /><img alt="Highlights, Recognition & Education" src="./assets/awards-edu-dark.svg" width="100%" /></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/honors-card-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/honors-card-light.svg" /><img alt="Highlights, Recognition & Education" src="./assets/honors-card-dark.svg" width="100%" /></picture>
 </p>
 
 <sub>© 2026 Siddartha Kailasa · <a href="https://siddarthakailasa.me">siddarthakailasa.me</a> · <a href="https://github.com/kailasasiddartha?tab=repositories">All repositories ↗</a> · Hyderabad, India</sub>
