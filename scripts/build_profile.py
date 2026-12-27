@@ -1,8 +1,8 @@
 """Self-hosted GitHub profile SVG generator for kailasasiddartha.
 
-Fetches live GitHub metrics (GraphQL contribution calendar + latest push) and probes
-deployed app latency/status, saving a snapshot to data/stats.json, then generates
-flat tactile editorial SVGs (dark & light pairs, zero gradients) into assets/.
+Fetches live GitHub metrics (GraphQL contribution calendar + latest push),
+saves a snapshot to data/stats.json, and generates tactile flat editorial SVGs
+(dark & light pairs, zero gradients) into assets/.
 """
 
 from __future__ import annotations
@@ -14,8 +14,6 @@ import os
 import pathlib
 import sys
 import textwrap
-import time
-import urllib.error
 import urllib.request
 from xml.sax.saxutils import escape
 
@@ -29,91 +27,79 @@ LOGIN = "kailasasiddartha"
 FONT_SANS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif"
 FONT_MONO = "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace"
 
-DEPLOYED_SITES = [
-    ("siddarthakailasa.me", "https://siddarthakailasa.me"),
-    ("earthlens", "https://earthlens-five.vercel.app"),
-    ("healthgrid", "https://health-grid-smoky.vercel.app"),
-    ("ghost-queue", "https://ghost-queue-4ddef.web.app/"),
-    ("finteens", "https://fin-teens-app-demo.vercel.app"),
-]
-
-# Swiss editorial palette harmonized with siddarthakailasa.me (burnt vermilion, brass, forest green)
+# Refined architectural palette: obsidian/paper neutrals + jade emerald + trophy brass
 THEMES = {
     "dark": {
-        "surface": "#15171c",
-        "well": "#0f1115",
-        "panel": "#1b1e24",
-        "border": "#2a2e37",
-        "divider": "#23262e",
-        "img_border": "#323742",
+        "surface": "#14171a",
+        "well": "#0e1114",
+        "panel": "#1a1e22",
+        "border": "#282e35",
+        "divider": "#21262c",
+        "img_border": "#303740",
         "bevel": "rgba(255,255,255,0.06)",
         "tick": "rgba(255,255,255,0.18)",
-        "text": "#f2f1ed",
-        "muted": "#a3a6ad",
-        "subtle": "#898d96",
-        "link": "#7caee8",
-        # Signature vermilion (matches siddarthakailasa.me)
-        "accent": "#e85d2a",
-        "accent_soft": "#f28359",
-        "accent_bg": "rgba(232,93,42,0.13)",
-        "accent_b": "rgba(232,93,42,0.36)",
-        "accent_ink": "#ffffff",
-        # Trophy brass
+        "text": "#f0f2f1",
+        "muted": "#9fa7ab",
+        "subtle": "#868f94",
+        "link": "#7ab0e6",
+        # Signature accent: refined jade emerald (harmonizes with all 6 project visuals)
+        "accent": "#2ca36e",
+        "accent_soft": "#4cc38a",
+        "accent_bg": "rgba(44,163,110,0.12)",
+        "accent_b": "rgba(44,163,110,0.34)",
+        "accent_ink": "#081710",
+        # Trophy brass (competition honors only)
         "brass": "#d4a23a",
-        "brass_bg": "rgba(212,162,58,0.12)",
-        "brass_b": "rgba(212,162,58,0.34)",
+        "brass_bg": "rgba(212,162,58,0.11)",
+        "brass_b": "rgba(212,162,58,0.33)",
         # Live status green
-        "live": "#34b362",
-        "live_bg": "rgba(52,179,98,0.12)",
-        "live_b": "rgba(52,179,98,0.32)",
-        # Down/warn amber
-        "warn": "#d97706",
+        "live": "#38b57c",
+        "live_bg": "rgba(56,181,124,0.11)",
+        "live_b": "rgba(56,181,124,0.30)",
         # Neutral chip
-        "chip_bg": "#1e2128",
-        "chip_b": "#2e333e",
-        "chip_ink": "#c5c8cf",
-        # Warm terracotta heatmap ramp
-        "heat": ["#1d1f24", "#47281e", "#7a3822", "#b84a24", "#e85d2a"],
+        "chip_bg": "#1d2227",
+        "chip_b": "#2d343c",
+        "chip_ink": "#c2c9cd",
+        # Muted sage-emerald heatmap ramp
+        "heat": ["#1c2120", "#1b3d2f", "#226146", "#2a885f", "#3db880"],
         "logo_bg": "#ffffff",
-        "logo_b": "#343944",
+        "logo_b": "#303740",
     },
     "light": {
-        "surface": "#faf9f6",
-        "well": "#f1efe9",
+        "surface": "#f8f9f7",
+        "well": "#eef0ec",
         "panel": "#ffffff",
-        "border": "#dfdcd4",
-        "divider": "#e6e3db",
-        "img_border": "#d6d2c9",
-        "bevel": "rgba(255,255,255,0.92)",
-        "tick": "rgba(24,23,21,0.20)",
-        "text": "#181715",
-        "muted": "#57534e",
-        "subtle": "#706a64",
-        "link": "#1f4fa3",
-        # Signature vermilion
-        "accent": "#c9461a",
-        "accent_soft": "#b63e15",
-        "accent_bg": "rgba(201,70,26,0.09)",
-        "accent_b": "rgba(201,70,26,0.28)",
+        "border": "#d9ddd7",
+        "divider": "#e3e6e0",
+        "img_border": "#cfd4cd",
+        "bevel": "rgba(255,255,255,0.95)",
+        "tick": "rgba(20,23,26,0.20)",
+        "text": "#161a18",
+        "muted": "#525b56",
+        "subtle": "#69736d",
+        "link": "#1d4f9c",
+        # Signature accent: deep forest emerald
+        "accent": "#157347",
+        "accent_soft": "#12633d",
+        "accent_bg": "rgba(21,115,71,0.09)",
+        "accent_b": "rgba(21,115,71,0.27)",
         "accent_ink": "#ffffff",
-        # Trophy brass
+        # Trophy brass (competition honors only)
         "brass": "#96680a",
         "brass_bg": "rgba(150,104,10,0.09)",
         "brass_b": "rgba(150,104,10,0.28)",
         # Live status green
-        "live": "#1a7f37",
-        "live_bg": "rgba(26,127,55,0.08)",
-        "live_b": "rgba(26,127,55,0.25)",
-        # Down/warn amber
-        "warn": "#b45309",
+        "live": "#157347",
+        "live_bg": "rgba(21,115,71,0.08)",
+        "live_b": "rgba(21,115,71,0.25)",
         # Neutral chip
-        "chip_bg": "#efede7",
-        "chip_b": "#dcd8ce",
-        "chip_ink": "#44403c",
-        # Warm terracotta heatmap ramp
-        "heat": ["#ebe8e1", "#f5cbb8", "#ec9773", "#d96436", "#b83d14"],
+        "chip_bg": "#eceee9",
+        "chip_b": "#d5d9d2",
+        "chip_ink": "#3e4642",
+        # Muted sage-emerald heatmap ramp
+        "heat": ["#e6eae6", "#bfe0cf", "#82c4a4", "#3e9b71", "#157347"],
         "logo_bg": "#ffffff",
-        "logo_b": "#dcd8ce",
+        "logo_b": "#d5d9d2",
     },
 }
 
@@ -130,7 +116,7 @@ def img_data_uri(filename: str) -> str:
     return f"data:{mime};base64,{b64}"
 
 
-def crosshairs(x1: float, y1: float, x2: float, y2: float, color: str, s: float = 4.0) -> str:
+def crosshairs(x1: float, y1: float, x2: float, y2: float, color: str, s: float = 3.5) -> str:
     pts = [(x1, y1), (x2, y1), (x1, y2), (x2, y2)]
     return "".join(
         f'<line x1="{px - s}" y1="{py}" x2="{px + s}" y2="{py}" stroke="{color}" stroke-width="0.9"/>'
@@ -148,21 +134,6 @@ def chip(x: float, y: float, label: str, fg: str, bg: str, bd: str, fs: float = 
         f'font-family="{FONT_MONO}" font-size="{fs}" font-weight="{fw}" fill="{fg}">{escape(label)}</text>'
     )
     return el, w
-
-
-def probe_sites() -> list[dict]:
-    results = []
-    for name, url in DEPLOYED_SITES:
-        t0 = time.perf_counter()
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": "kailasasiddartha-profile-bot/1.0"})
-            with urllib.request.urlopen(req, timeout=10) as resp:
-                ms = int((time.perf_counter() - t0) * 1000)
-                results.append({"name": name, "url": url, "ok": 200 <= resp.status < 400, "status": resp.status, "ms": ms})
-        except Exception:
-            ms = int((time.perf_counter() - t0) * 1000)
-            results.append({"name": name, "url": url, "ok": False, "status": 0, "ms": ms})
-    return results
 
 
 def fetch_github_stats(existing: dict) -> dict:
@@ -271,20 +242,16 @@ def load_stats(refresh: bool) -> dict:
             "latest_commit": {
                 "repo": "kailasasiddartha",
                 "branch": "main",
-                "sha": "2bb7e0d",
-                "message": "feat: rotate Kavacha and AAVARTA covers to full-bleed banners",
-                "date_iso": "2026-12-27T05:36:16Z",
+                "sha": "82ab450",
+                "message": "chore: refresh live profile metrics",
+                "date_iso": "2026-12-27T05:51:00Z",
             },
-            "sites": [
-                {"name": name, "url": url, "ok": True, "status": 200, "ms": 300}
-                for name, url in DEPLOYED_SITES
-            ],
             "updated_at": dt.datetime.now(dt.timezone.utc).isoformat(),
         }
 
     if refresh:
         stats = fetch_github_stats(stats)
-        stats["sites"] = probe_sites()
+        stats.pop("sites", None)
         stats["updated_at"] = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
         STATS_PATH.write_text(json.dumps(stats, indent=2) + "\n", encoding="utf-8")
 
@@ -307,7 +274,7 @@ def build_hero(stats: dict, t: dict) -> str:
     cta_w = 178
     cta = (
         f'<rect x="30" y="168" width="{cta_w}" height="32" rx="8" fill="{t["accent"]}"/>'
-        f'<text x="{30 + cta_w / 2:.1f}" y="188" text-anchor="middle" font-family="{FONT_MONO}" font-size="11" font-weight="600" fill="{t["accent_ink"]}">siddarthakailasa.me ↗</text>'
+        f'<text x="{30 + cta_w / 2:.1f}" y="188" text-anchor="middle" font-family="{FONT_MONO}" font-size="11" font-weight="700" fill="{t["accent_ink"]}">siddarthakailasa.me ↗</text>'
     )
     team_chip, tw = chip(30 + cta_w + 10, 171, "Team Klytos", t["chip_ink"], t["chip_bg"], t["chip_b"], fs=10, px=10, h=26, rx=7)
 
@@ -368,45 +335,14 @@ def build_hero(stats: dict, t: dict) -> str:
 
 def build_nav_pill(label: str, icon_svg: str, t: dict, highlight: bool = False) -> str:
     bd = t["accent_b"] if highlight else t["border"]
-    bg = t["panel"] if (highlight and t["surface"] == "#faf9f6") else t["surface"]
-    arrow_c = t["accent"] if highlight else t["subtle"]
+    bg = t["panel"] if (highlight and t["surface"] == "#f8f9f7") else t["surface"]
+    arrow_c = t["accent_soft"] if highlight else t["subtle"]
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="214" height="42" viewBox="0 0 214 42" role="img" aria-label="{escape(label)}">
   <rect x="0.5" y="0.5" width="213" height="41" rx="10" fill="{bg}" stroke="{bd}" stroke-width="1"/>
   <line x1="12" y1="1.5" x2="202" y2="1.5" stroke="{t['bevel']}" stroke-width="1"/>
   <g transform="translate(14, 12)">{icon_svg}</g>
   <text x="40" y="25.5" font-family="{FONT_SANS}" font-size="12.5" font-weight="600" fill="{t['text']}">{escape(label)}</text>
   <text x="198" y="25.5" text-anchor="end" font-family="{FONT_MONO}" font-size="11.5" fill="{arrow_c}">↗</text>
-</svg>'''
-
-
-def build_status_bar(stats: dict, t: dict) -> str:
-    sites = stats["sites"]
-    items_svg = []
-    # Evenly spaced across x=186..886 (5 slots × 140px = 700px)
-    slot_w = 140
-    start_x = 186
-    for i, s in enumerate(sites[:5]):
-        cx = start_x + i * slot_w
-        dot_c = t["live"] if s["ok"] else t["warn"]
-        ms_txt = f'{s["ms"]}ms' if s["ok"] else "check"
-        label = s["name"] if len(s["name"]) <= 12 else "portfolio"
-        if i > 0:
-            items_svg.append(f'<line x1="{cx}" y1="14" x2="{cx}" y2="30" stroke="{t["divider"]}" stroke-width="1"/>')
-        items_svg.append(
-            f'<circle cx="{cx + 15}" cy="22" r="2.9" fill="{dot_c}"/>'
-            f'<text x="{cx + 24}" y="25.5" font-family="{FONT_MONO}" font-size="10" font-weight="600" fill="{t["text"]}">{escape(label)}</text>'
-            f'<text x="{cx + slot_w - 13}" y="25.5" text-anchor="end" font-family="{FONT_MONO}" font-size="9.2" fill="{t["subtle"]}">{escape(ms_txt)}</text>'
-        )
-    all_ok = all(s["ok"] for s in sites)
-    pip = t["live"] if all_ok else t["warn"]
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="44" viewBox="0 0 900 44" role="img" aria-label="Live deployment status">
-  <rect x="0.5" y="0.5" width="899" height="43" rx="11" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1"/>
-  <line x1="16" y1="1.5" x2="884" y2="1.5" stroke="{t['bevel']}" stroke-width="1"/>
-  <rect x="18" y="18" width="8" height="8" rx="2" fill="{pip}"/>
-  <text x="33" y="25.5" font-family="{FONT_MONO}" font-size="9.6" font-weight="600" letter-spacing="0.9" fill="{t['subtle']}">DEPLOYMENTS</text>
-  <text x="172" y="25.5" text-anchor="end" font-family="{FONT_MONO}" font-size="9.2" font-weight="600" fill="{t['live'] if all_ok else t['warn']}">{"ALL UP" if all_ok else "CHECK"}</text>
-  <line x1="186" y1="12" x2="186" y2="32" stroke="{t['divider']}" stroke-width="1"/>
-  {"".join(items_svg)}
 </svg>'''
 
 
@@ -478,32 +414,17 @@ def build_project_card(
 </svg>'''
 
 
-def build_lab_card(tag: str, title: str, desc: str, url: str, badge_color: str, badge_bg: str, badge_b: str, live: bool, t: dict) -> str:
-    dot_c = t["live"] if live else t["subtle"]
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="290" height="96" viewBox="0 0 290 96" role="img" aria-label="{escape(title)}">
-  <rect x="0.5" y="0.5" width="289" height="95" rx="12" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1"/>
-  <line x1="14" y1="1.5" x2="276" y2="1.5" stroke="{t['bevel']}" stroke-width="1"/>
-  <rect x="16" y="16" width="32" height="32" rx="8" fill="{badge_bg}" stroke="{badge_b}" stroke-width="1"/>
-  <text x="32" y="35.5" text-anchor="middle" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="{badge_color}">{escape(tag)}</text>
-  <text x="58" y="30" font-family="{FONT_SANS}" font-size="13.5" font-weight="700" fill="{t['text']}">{escape(title)}</text>
-  <text x="58" y="46" font-family="{FONT_SANS}" font-size="11.2" fill="{t['muted']}">{escape(desc)}</text>
-  <line x1="16" y1="62" x2="274" y2="62" stroke="{t['divider']}" stroke-width="1"/>
-  <circle cx="21" cy="78.5" r="2.5" fill="{dot_c}"/>
-  <text x="30" y="82" font-family="{FONT_MONO}" font-size="9.6" fill="{t['link']}">{escape(url)}</text>
-  <text x="274" y="82" text-anchor="end" font-family="{FONT_MONO}" font-size="10.5" fill="{t['subtle']}">↗</text>
-</svg>'''
-
-
 def build_timeline(t: dict) -> str:
+    # Accurate chronological sequence: SIH Internal (Kavacha) precedes Convergence 2K26
     milestones = [
         ("JUN '25", "Launchpad", "Microsoft HYD", "neutral"),
         ("LATE '25", "Pragnya '25", "FinTeens", "neutral"),
         ("JAN '26", "TechSprint", "Top 10 · Earth Lens", "brass"),
         ("MAR '26", "COSMOS '26", "Hawkins Lab", "neutral"),
-        ("APR '26", "CodeStorm", "8h Hackathon", "neutral"),
+        ("APR '26", "CodeStorm", "Study AI · Comics", "neutral"),
+        ("2026", "SIH Internal", "Kavacha · Klytos", "neutral"),
         ("SEP '26", "Convergence", "2nd · HealthGrid", "brass"),
-        ("OCT '26", "Tech Horizon", "AAVARTA", "neutral"),
-        ("OCT '26", "SIH & DevFest", "Kavacha · HYD", "neutral"),
+        ("OCT '26", "Tech Horizon", "AAVARTA · DevFest", "neutral"),
         ("2026", "Bit N Build", "State Winner", "accent"),
     ]
     n = len(milestones)
@@ -537,12 +458,12 @@ def build_timeline(t: dict) -> str:
             els.append(f'<line x1="{cx:.1f}" y1="{rail_y - 8}" x2="{cx:.1f}" y2="{rail_y - 18}" stroke="{t["divider"]}" stroke-width="1"/>')
             els.append(f'<text x="{cx:.1f}" y="44" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.6" fill="{t["subtle"]}">{escape(date)}</text>')
             els.append(f'<text x="{cx:.1f}" y="58" text-anchor="middle" font-family="{FONT_SANS}" font-size="11" font-weight="700" fill="{t["text"]}">{escape(title)}</text>')
-            els.append(f'<text x="{cx:.1f}" y="71" text-anchor="middle" font-family="{FONT_SANS}" font-size="9.5" font-weight="600" fill="{note_c}">{escape(note)}</text>')
+            els.append(f'<text x="{cx:.1f}" y="71" text-anchor="middle" font-family="{FONT_SANS}" font-size="9.4" font-weight="600" fill="{note_c}">{escape(note)}</text>')
         else:
             els.append(f'<line x1="{cx:.1f}" y1="{rail_y + 8}" x2="{cx:.1f}" y2="{rail_y + 18}" stroke="{t["divider"]}" stroke-width="1"/>')
             els.append(f'<text x="{cx:.1f}" y="121" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.6" fill="{t["subtle"]}">{escape(date)}</text>')
             els.append(f'<text x="{cx:.1f}" y="135" text-anchor="middle" font-family="{FONT_SANS}" font-size="11" font-weight="700" fill="{t["text"]}">{escape(title)}</text>')
-            els.append(f'<text x="{cx:.1f}" y="148" text-anchor="middle" font-family="{FONT_SANS}" font-size="9.5" font-weight="600" fill="{note_c}">{escape(note)}</text>')
+            els.append(f'<text x="{cx:.1f}" y="148" text-anchor="middle" font-family="{FONT_SANS}" font-size="9.4" font-weight="600" fill="{note_c}">{escape(note)}</text>')
         els.append(dot)
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="164" viewBox="0 0 900 164" role="img" aria-label="2025 to 2026 Builder Timeline">
@@ -573,9 +494,7 @@ def heat_level(count: int) -> int:
 
 
 def build_rhythm(stats: dict, t: dict) -> str:
-    weeks = stats.get("weeks") or []
-    # Fit 53 weeks cleanly across x=27..872 (13px cell + 3px gap = 16px pitch)
-    weeks = weeks[-53:]
+    weeks = (stats.get("weeks") or [])[-53:]
     cell = 13
     gap = 3
     pitch = cell + gap
@@ -631,32 +550,32 @@ def build_honors_edu(t: dict) -> str:
         ("Bit N Build '26 (International)", "STATE WINNER", "accent"),
         ("VNR VJIET Convergence 2K26", "2ND PLACE", "brass"),
         ("GDGoC GRIET TechSprint", "TOP 10 / 75+", "brass"),
-        ("Hack'Ober 2026 · GDGoC GRIET", "ORGANISING", "neutral"),
+        ("CodeStorm 2K26 · Study Learn AI", "CONCEPT COMICS", "neutral"),
         ("SIH 2026 · Kavacha (Klytos)", "INTERNAL", "neutral"),
+        ("Hack'Ober 2026 · GDGoC GRIET", "ORGANISING", "neutral"),
         ("Tech Horizon 2.0 · DevFest '26", "2026", "neutral"),
     ]
     rows = []
     for i, (name, badge, kind) in enumerate(wins):
-        y = 69 + i * 28.5
+        y = 66 + i * 28
         if i > 0:
-            rows.append(f'<line x1="24" y1="{y - 18}" x2="478" y2="{y - 18}" stroke="{t["divider"]}" stroke-width="1"/>')
+            rows.append(f'<line x1="24" y1="{y - 17.5}" x2="478" y2="{y - 17.5}" stroke="{t["divider"]}" stroke-width="1"/>')
         if kind == "accent":
             b_fg, b_bg, b_bd = t["accent_ink"], t["accent"], t["accent"]
         elif kind == "brass":
             b_fg, b_bg, b_bd = t["brass"], t["brass_bg"], t["brass_b"]
         else:
             b_fg, b_bg, b_bd = t["chip_ink"], t["chip_bg"], t["chip_b"]
-        bw = int(round(len(badge) * 8.6 * 0.61 + 14))
+        bw = int(round(len(badge) * 8.4 * 0.61 + 13))
         bx = 478 - bw
         rows.append(
-            f'<text x="24" y="{y}" font-family="{FONT_SANS}" font-size="12.6" font-weight="500" fill="{t["text"]}">{escape(name)}</text>'
-            f'<rect x="{bx}" y="{y - 12.5}" width="{bw}" height="18" rx="4.5" fill="{b_bg}" stroke="{b_bd}" stroke-width="1"/>'
-            f'<text x="{bx + bw / 2:.1f}" y="{y - 0.5}" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.6" font-weight="600" fill="{b_fg}">{escape(badge)}</text>'
+            f'<text x="24" y="{y}" font-family="{FONT_SANS}" font-size="12.4" font-weight="500" fill="{t["text"]}">{escape(name)}</text>'
+            f'<rect x="{bx}" y="{y - 12.2}" width="{bw}" height="17.5" rx="4.5" fill="{b_bg}" stroke="{b_bd}" stroke-width="1"/>'
+            f'<text x="{bx + bw / 2:.1f}" y="{y - 0.5}" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.4" font-weight="600" fill="{b_fg}">{escape(badge)}</text>'
         )
 
     logo_uri = img_data_uri("griet-seal.png")
 
-    # Compute B.Tech progress bar (Aug 2025 -> May 2029)
     today = dt.date.today()
     start = dt.date(2025, 8, 1)
     end = dt.date(2029, 5, 31)
@@ -664,41 +583,41 @@ def build_honors_edu(t: dict) -> str:
     bar_w = 274
     fill_w = int(round(bar_w * frac))
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="238" viewBox="0 0 900 238" role="img" aria-label="Highlights, Recognition &amp; Education">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="258" viewBox="0 0 900 258" role="img" aria-label="Highlights, Recognition &amp; Education">
   <!-- Left Plate: Highlights -->
-  <rect x="0.5" y="0.5" width="501" height="237" rx="14" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="501" height="257" rx="14" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1"/>
   <line x1="16" y1="1.5" x2="486" y2="1.5" stroke="{t['bevel']}" stroke-width="1"/>
-  <rect x="24" y="20" width="3" height="11" rx="1.5" fill="{t['brass']}"/>
-  <text x="34" y="29.5" font-family="{FONT_MONO}" font-size="10" font-weight="600" letter-spacing="1.2" fill="{t['subtle']}">HIGHLIGHTS &amp; RECOGNITION</text>
-  <line x1="24" y1="42" x2="478" y2="42" stroke="{t['divider']}" stroke-width="1"/>
+  <rect x="24" y="19" width="3" height="11" rx="1.5" fill="{t['brass']}"/>
+  <text x="34" y="28.5" font-family="{FONT_MONO}" font-size="10" font-weight="600" letter-spacing="1.2" fill="{t['subtle']}">HIGHLIGHTS &amp; RECOGNITION</text>
+  <line x1="24" y1="41" x2="478" y2="41" stroke="{t['divider']}" stroke-width="1"/>
   {"".join(rows)}
 
   <!-- Right Plate: Education -->
-  <rect x="515.5" y="0.5" width="384" height="237" rx="14" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1"/>
+  <rect x="515.5" y="0.5" width="384" height="257" rx="14" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1"/>
   <line x1="531" y1="1.5" x2="884" y2="1.5" stroke="{t['bevel']}" stroke-width="1"/>
-  <rect x="539" y="20" width="3" height="11" rx="1.5" fill="{t['accent']}"/>
-  <text x="549" y="29.5" font-family="{FONT_MONO}" font-size="10" font-weight="600" letter-spacing="1.2" fill="{t['subtle']}">EDUCATION</text>
-  <line x1="539" y1="42" x2="876" y2="42" stroke="{t['divider']}" stroke-width="1"/>
+  <rect x="539" y="19" width="3" height="11" rx="1.5" fill="{t['accent']}"/>
+  <text x="549" y="28.5" font-family="{FONT_MONO}" font-size="10" font-weight="600" letter-spacing="1.2" fill="{t['subtle']}">EDUCATION</text>
+  <line x1="539" y1="41" x2="876" y2="41" stroke="{t['divider']}" stroke-width="1"/>
 
-  <rect x="539" y="58" width="60" height="60" rx="12" fill="{t['logo_bg']}" stroke="{t['logo_b']}" stroke-width="1"/>
-  <clipPath id="logoClip"><rect x="543" y="62" width="52" height="52" rx="9"/></clipPath>
-  <image href="{logo_uri}" x="543" y="62" width="52" height="52" preserveAspectRatio="xMidYMid meet" clip-path="url(#logoClip)"/>
+  <rect x="539" y="64" width="62" height="62" rx="12" fill="{t['logo_bg']}" stroke="{t['logo_b']}" stroke-width="1"/>
+  <clipPath id="logoClip"><rect x="543" y="68" width="54" height="54" rx="9"/></clipPath>
+  <image href="{logo_uri}" x="543" y="68" width="54" height="54" preserveAspectRatio="xMidYMid meet" clip-path="url(#logoClip)"/>
 
-  <text x="613" y="77" font-family="{FONT_SANS}" font-size="18" font-weight="800" letter-spacing="-0.3" fill="{t['text']}">GRIET</text>
-  <text x="613" y="96" font-family="{FONT_SANS}" font-size="11.8" fill="{t['muted']}">Gokaraju Rangaraju Institute of</text>
-  <text x="613" y="112" font-family="{FONT_SANS}" font-size="11.8" fill="{t['muted']}">Engineering &amp; Technology</text>
+  <text x="615" y="84" font-family="{FONT_SANS}" font-size="18.5" font-weight="800" letter-spacing="-0.3" fill="{t['text']}">GRIET</text>
+  <text x="615" y="103" font-family="{FONT_SANS}" font-size="12" fill="{t['muted']}">Gokaraju Rangaraju Institute of</text>
+  <text x="615" y="119" font-family="{FONT_SANS}" font-size="12" fill="{t['muted']}">Engineering &amp; Technology</text>
 
   <!-- Recessed Degree Block -->
-  <rect x="539" y="134" width="337" height="44" rx="9" fill="{t['well']}" stroke="{t['divider']}" stroke-width="1"/>
-  <text x="553" y="153" font-family="{FONT_SANS}" font-size="12" font-weight="600" fill="{t['text']}">B.Tech · CSE (AI &amp; ML)</text>
-  <text x="553" y="169" font-family="{FONT_MONO}" font-size="9.5" fill="{t['subtle']}">Hyderabad, India  ·  GDGoC GRIET</text>
+  <rect x="539" y="146" width="337" height="46" rx="9" fill="{t['well']}" stroke="{t['divider']}" stroke-width="1"/>
+  <text x="553" y="166" font-family="{FONT_SANS}" font-size="12.2" font-weight="600" fill="{t['text']}">B.Tech · CSE (AI &amp; ML)</text>
+  <text x="553" y="182" font-family="{FONT_MONO}" font-size="9.5" fill="{t['subtle']}">Hyderabad, India  ·  GDGoC GRIET</text>
 
   <!-- Degree Progress Rail -->
-  <text x="539" y="202" font-family="{FONT_MONO}" font-size="9.5" fill="{t['subtle']}">2025</text>
-  <rect x="572" y="195" width="{bar_w}" height="6" rx="3" fill="{t['well']}" stroke="{t['divider']}" stroke-width="0.8"/>
-  <rect x="572" y="195" width="{fill_w}" height="6" rx="3" fill="{t['accent']}"/>
-  <text x="876" y="202" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" fill="{t['subtle']}">2029</text>
-  <text x="709" y="220" text-anchor="middle" font-family="{FONT_MONO}" font-size="9" fill="{t['subtle']}">{int(round(frac * 100))}% through undergraduate degree</text>
+  <text x="539" y="218" font-family="{FONT_MONO}" font-size="9.5" fill="{t['subtle']}">2025</text>
+  <rect x="572" y="211" width="{bar_w}" height="6" rx="3" fill="{t['well']}" stroke="{t['divider']}" stroke-width="0.8"/>
+  <rect x="572" y="211" width="{fill_w}" height="6" rx="3" fill="{t['accent']}"/>
+  <text x="876" y="218" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" fill="{t['subtle']}">2029</text>
+  <text x="709" y="236" text-anchor="middle" font-family="{FONT_MONO}" font-size="9" fill="{t['subtle']}">{int(round(frac * 100))}% through undergraduate degree</text>
 </svg>'''
 
 
@@ -707,75 +626,59 @@ def generate_all(stats: dict) -> int:
         old.unlink()
 
     for mode, t in THEMES.items():
-        save(f"masthead-{mode}.svg", build_hero(stats, t))
+        save(f"header-{mode}.svg", build_hero(stats, t))
 
-        globe = f'<circle cx="9" cy="9" r="7.2" fill="none" stroke="{t["accent"]}" stroke-width="1.6"/><ellipse cx="9" cy="9" rx="3.2" ry="7.2" fill="none" stroke="{t["accent"]}" stroke-width="1.2"/><line x1="2" y1="9" x2="16" y2="9" stroke="{t["accent"]}" stroke-width="1.2"/>'
+        globe = f'<circle cx="9" cy="9" r="7.2" fill="none" stroke="{t["accent_soft"]}" stroke-width="1.6"/><ellipse cx="9" cy="9" rx="3.2" ry="7.2" fill="none" stroke="{t["accent_soft"]}" stroke-width="1.2"/><line x1="2" y1="9" x2="16" y2="9" stroke="{t["accent_soft"]}" stroke-width="1.2"/>'
         gh = f'<path d="M9 1.5a7.5 7.5 0 0 0-2.37 14.62c.38.07.52-.16.52-.36v-1.27c-2.1.46-2.54-1.01-2.54-1.01-.34-.87-.84-1.1-.84-1.1-.69-.47.05-.46.05-.46.76.05 1.16.78 1.16.78.68 1.16 1.77.82 2.2.63.07-.49.26-.82.48-1.01-1.67-.19-3.43-.84-3.43-3.72 0-.82.3-1.49.78-2.02-.08-.19-.34-.96.07-2 0 0 .64-.2 2.08.78a7.2 7.2 0 0 1 3.79 0c1.44-.98 2.08-.78 2.08-.78.41 1.04.15 1.81.07 2 .49.53.78 1.2.78 2.02 0 2.89-1.76 3.53-3.44 3.71.27.24.51.7.51 1.41v2.09c0 .2.14.44.52.36A7.5 7.5 0 0 0 9 1.5Z" fill="{t["muted"]}"/>'
         li = f'<rect x="1.8" y="1.8" width="14.4" height="14.4" rx="2.8" fill="none" stroke="{t["muted"]}" stroke-width="1.5"/><line x1="5.6" y1="7.5" x2="5.6" y2="12.6" stroke="{t["muted"]}" stroke-width="1.6" stroke-linecap="round"/><circle cx="5.6" cy="5.2" r="0.95" fill="{t["muted"]}"/><path d="M9 12.6V7.5M9 9.6c0-1.2.9-2 2.1-2s1.8.8 1.8 2.1v2.9" fill="none" stroke="{t["muted"]}" stroke-width="1.5" stroke-linecap="round"/>'
         mail = f'<rect x="1.8" y="3.4" width="14.4" height="11.2" rx="2.2" fill="none" stroke="{t["muted"]}" stroke-width="1.5"/><path d="M2.4 4.5L9 9.5l6.6-5" fill="none" stroke="{t["muted"]}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>'
 
-        save(f"nav-portfolio-{mode}.svg", build_nav_pill("siddarthakailasa.me", globe, t, highlight=True))
-        save(f"nav-github-{mode}.svg", build_nav_pill("GitHub", gh, t))
-        save(f"nav-linkedin-{mode}.svg", build_nav_pill("LinkedIn", li, t))
-        save(f"nav-email-{mode}.svg", build_nav_pill("Email", mail, t))
-
-        save(f"deployments-{mode}.svg", build_status_bar(stats, t))
+        save(f"btn-portfolio-{mode}.svg", build_nav_pill("siddarthakailasa.me", globe, t, highlight=True))
+        save(f"btn-github-{mode}.svg", build_nav_pill("GitHub", gh, t))
+        save(f"btn-linkedin-{mode}.svg", build_nav_pill("LinkedIn", li, t))
+        save(f"btn-email-{mode}.svg", build_nav_pill("Email", mail, t))
 
         # 6 Flagship Anthology Plates (award winners first)
-        save(f"vol-01-earthlens-{mode}.svg", build_project_card(
+        save(f"plate-01-earthlens-{mode}.svg", build_project_card(
             "VOL. 01", "GEO + AI", "Earth Lens",
             ["Multimodal AI for environmental", "and infrastructure hazards."],
             "TOP 10", "brass", "TS · Firebase · Maps · Gemini", "earthlens-five.vercel.app",
             "earth-lens.png", t, img_x=14, img_w=267, par="xMinYMid slice"
         ))
-        save(f"vol-02-healthgrid-{mode}.svg", build_project_card(
+        save(f"plate-02-healthgrid-{mode}.svg", build_project_card(
             "VOL. 02", "HEALTH AI", "HealthGrid",
             ["Synthetic healthcare data &", "clinical cohort exploration."],
             "2ND PLACE", "brass", "React · TS · Causal SCM", "health-grid-smoky.vercel.app",
             "healthgrid.png", t
         ))
-        save(f"vol-03-ghostqueue-{mode}.svg", build_project_card(
+        save(f"plate-03-ghostqueue-{mode}.svg", build_project_card(
             "VOL. 03", "REALTIME", "GHOST-QUEUE",
             ["Contactless virtual queuing &", "live store ticket platform."],
             "LIVE", "live", "React · Firebase · Firestore", "ghost-queue-4ddef.web.app",
             "ghost-queue.png", t, img_x=14, img_w=265, par="xMinYMin slice"
         ))
-        save(f"vol-04-finteens-{mode}.svg", build_project_card(
+        save(f"plate-04-finteens-{mode}.svg", build_project_card(
             "VOL. 04", "FINTECH", "FinTeens",
             ["Financial education for teenagers", "through interactive workflows."],
             "LIVE", "live", "React · JavaScript · Vite", "fin-teens-app-demo.vercel.app",
             "finteens.jpg", t
         ))
-        save(f"vol-05-aavarta-{mode}.svg", build_project_card(
+        save(f"plate-05-aavarta-{mode}.svg", build_project_card(
             "VOL. 05", "WEBGL2", "AAVARTA",
             ["Coastal Mission Observatory with", "Three.js & GPU drift model."],
             "FORK", "neutral", "TS · Three.js · WebGL2", "upstream: Koushikktech/TechHorizon",
             "aavarta.jpg", t
         ))
-        save(f"vol-06-kavacha-{mode}.svg", build_project_card(
+        save(f"plate-06-kavacha-{mode}.svg", build_project_card(
             "VOL. 06", "SECURITY", "Kavacha",
             ["Linux host-defense & containment", "toolkit with kernel actions."],
             "FORK", "neutral", "TS · Python · Linux · Security", "upstream: Koushikktech/Kavacha",
             "kavacha.jpg", t
         ))
 
-        # Campus & Utility Lab (3 individually clickable compact cards)
-        save(f"lab-oracle-{mode}.svg", build_lab_card(
-            "SQL", "oracle", "In-browser SQL & PL/SQL runner", "kailasasiddartha/oracle",
-            t["accent_soft"], t["accent_bg"], t["accent_b"], False, t
-        ))
-        save(f"lab-grietlab-{mode}.svg", build_lab_card(
-            "LAB", "grietlab (SL)", "Campus lab companion web app", "grietlab.vercel.app",
-            t["live"], t["live_bg"], t["live_b"], True, t
-        ))
-        save(f"lab-studysphere-{mode}.svg", build_lab_card(
-            "DOC", "StudySphere", "Collaborative GRIET study fork", "GRIET.StudySphere",
-            t["brass"], t["brass_bg"], t["brass_b"], False, t
-        ))
-
-        save(f"timeline-{mode}.svg", build_timeline(t))
-        save(f"rhythm-{mode}.svg", build_rhythm(stats, t))
-        save(f"honors-edu-{mode}.svg", build_honors_edu(t))
+        save(f"arc-timeline-{mode}.svg", build_timeline(t))
+        save(f"activity-rhythm-{mode}.svg", build_rhythm(stats, t))
+        save(f"awards-edu-{mode}.svg", build_honors_edu(t))
 
     return len(list(OUT_DIR.glob("*.svg")))
 
@@ -784,7 +687,7 @@ def main() -> None:
     refresh = "--offline" not in sys.argv
     stats = load_stats(refresh=refresh)
     count = generate_all(stats)
-    print(f"Generated {count} SVGs | repos={stats['public_repos']} contrib={stats['total_contributions']} sites_up={sum(s['ok'] for s in stats['sites'])}/{len(stats['sites'])}")
+    print(f"Generated {count} SVGs | repos={stats['public_repos']} contrib={stats['total_contributions']}")
 
 
 if __name__ == "__main__":

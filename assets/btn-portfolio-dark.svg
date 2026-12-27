@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="214" height="42" viewBox="0 0 214 42" role="img" aria-label="siddarthakailasa.me">
+  <rect x="0.5" y="0.5" width="213" height="41" rx="10" fill="#14171a" stroke="rgba(44,163,110,0.34)" stroke-width="1"/>
+  <line x1="12" y1="1.5" x2="202" y2="1.5" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+  <g transform="translate(14, 12)"><circle cx="9" cy="9" r="7.2" fill="none" stroke="#4cc38a" stroke-width="1.6"/><ellipse cx="9" cy="9" rx="3.2" ry="7.2" fill="none" stroke="#4cc38a" stroke-width="1.2"/><line x1="2" y1="9" x2="16" y2="9" stroke="#4cc38a" stroke-width="1.2"/></g>
+  <text x="40" y="25.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#f0f2f1">siddarthakailasa.me</text>
+  <text x="198" y="25.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11.5" fill="#4cc38a">↗</text>
+</svg>
