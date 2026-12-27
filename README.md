@@ -12,16 +12,16 @@
 
 <!-- FEATURED PROJECTS -->
 <p>
-  <a href="https://earthlens-five.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-earthlens-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-earthlens-light.svg" /><img alt="Earth Lens — earthlens-five.vercel.app" src="./assets/card-earthlens-dark.svg" width="32.5%" /></picture></a>
-  <a href="https://kailasasiddartha.github.io/FinTeens/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-finteens-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-finteens-light.svg" /><img alt="FinTeens — kailasasiddartha.github.io/FinTeens" src="./assets/card-finteens-dark.svg" width="32.5%" /></picture></a>
-  <a href="https://ghost-queue-4ddef.web.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-ghostqueue-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-ghostqueue-light.svg" /><img alt="GHOST-QUEUE — ghost-queue-4ddef.web.app" src="./assets/card-ghostqueue-dark.svg" width="32.5%" /></picture></a>
+  <a href="https://earthlens-five.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/proj-earthlens-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/proj-earthlens-light.svg" /><img alt="Earth Lens — earthlens-five.vercel.app" src="./assets/proj-earthlens-dark.svg" width="32.5%" /></picture></a>
+  <a href="https://kailasasiddartha.github.io/FinTeens/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/proj-finteens-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/proj-finteens-light.svg" /><img alt="FinTeens — kailasasiddartha.github.io/FinTeens" src="./assets/proj-finteens-dark.svg" width="32.5%" /></picture></a>
+  <a href="https://ghost-queue-4ddef.web.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/proj-ghostqueue-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/proj-ghostqueue-light.svg" /><img alt="GHOST-QUEUE — ghost-queue-4ddef.web.app" src="./assets/proj-ghostqueue-dark.svg" width="32.5%" /></picture></a>
 </p>
 
 <!-- OPEN SOURCE & COLLABORATIVE WORK -->
 <p>
-  <a href="https://github.com/kailasasiddartha/Kavacha"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-kavacha-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-kavacha-light.svg" /><img alt="Kavacha — Linux host-defense and containment toolkit" src="./assets/card-kavacha-dark.svg" width="32.5%" /></picture></a>
-  <a href="https://health-grid-smoky.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-healthgrid-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-healthgrid-light.svg" /><img alt="HealthGrid — health-grid-smoky.vercel.app" src="./assets/card-healthgrid-dark.svg" width="32.5%" /></picture></a>
-  <a href="https://github.com/kailasasiddartha/AAVARTA"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-aavarta-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-aavarta-light.svg" /><img alt="AAVARTA — Coastal Mission Observatory" src="./assets/card-aavarta-dark.svg" width="32.5%" /></picture></a>
+  <a href="https://github.com/kailasasiddartha/Kavacha"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/proj-kavacha-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/proj-kavacha-light.svg" /><img alt="Kavacha — Linux host-defense and containment toolkit" src="./assets/proj-kavacha-dark.svg" width="32.5%" /></picture></a>
+  <a href="https://health-grid-smoky.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/proj-healthgrid-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/proj-healthgrid-light.svg" /><img alt="HealthGrid — health-grid-smoky.vercel.app" src="./assets/proj-healthgrid-dark.svg" width="32.5%" /></picture></a>
+  <a href="https://github.com/kailasasiddartha/AAVARTA"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/proj-aavarta-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/proj-aavarta-light.svg" /><img alt="AAVARTA — Coastal Mission Observatory" src="./assets/proj-aavarta-dark.svg" width="32.5%" /></picture></a>
 </p>
 
 <!-- HIGHLIGHTS & EDUCATION -->
