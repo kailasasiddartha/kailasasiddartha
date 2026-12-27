@@ -1,0 +1,43 @@
+name: Update Living Profile
+
+on:
+  schedule:
+    # Refreshes every 6 hours (UTC)
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Refresh live metrics & regenerate SVGs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/build_profile.py
+
+      - name: Commit updated assets if changed
+        run: |
+          if [ -n "$(git status --porcelain assets/ data/stats.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add assets/ data/stats.json
+            git commit -m "chore: refresh live profile metrics [skip ci]"
+            git push
+          else
+            echo "No profile changes to commit."
+          fi
