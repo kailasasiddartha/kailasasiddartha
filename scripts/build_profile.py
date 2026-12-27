@@ -13,7 +13,6 @@ import json
 import os
 import pathlib
 import sys
-import textwrap
 import urllib.request
 from xml.sax.saxutils import escape
 
@@ -184,48 +183,9 @@ def fetch_github_stats(existing: dict) -> dict:
     except Exception as exc:
         print(f"GraphQL fallback (keeping cached stats): {exc}", file=sys.stderr)
 
-    # 2. Latest public push across user's repos
-    try:
-        req = urllib.request.Request(
-            f"https://api.github.com/users/{LOGIN}/repos?sort=pushed&per_page=8&type=owner",
-            headers=headers,
-        )
-        with urllib.request.urlopen(req, timeout=12) as resp:
-            repos = json.loads(resp.read().decode("utf-8"))
-        if repos:
-            top = repos[0]
-            repo_name = top["name"]
-            branch = top.get("default_branch", "main")
-            creq = urllib.request.Request(
-                f"https://api.github.com/repos/{LOGIN}/{repo_name}/commits?per_page=1",
-                headers=headers,
-            )
-            with urllib.request.urlopen(creq, timeout=12) as cresp:
-                commits = json.loads(cresp.read().decode("utf-8"))
-            if commits:
-                c = commits[0]
-                msg = (c["commit"]["message"] or "").splitlines()[0].strip()
-                iso = c["commit"]["committer"]["date"]
-                updated["latest_commit"] = {
-                    "repo": repo_name,
-                    "branch": branch,
-                    "sha": c["sha"][:7],
-                    "message": msg,
-                    "date_iso": iso,
-                }
-    except Exception as exc:
-        print(f"Latest commit fallback: {exc}", file=sys.stderr)
-
+    # 2. Public repos pushed count updated above; no meta commit messages exposed on profile
+    updated.pop("latest_commit", None)
     return updated
-
-
-def format_ist(iso_str: str) -> str:
-    try:
-        parsed = dt.datetime.fromisoformat(iso_str.replace("Z", "+00:00"))
-        ist = parsed.astimezone(dt.timezone(dt.timedelta(hours=5, minutes=30)))
-        return ist.strftime("%d %b %Y · %H:%M IST")
-    except Exception:
-        return iso_str[:10]
 
 
 def load_stats(refresh: bool) -> dict:
@@ -235,23 +195,17 @@ def load_stats(refresh: bool) -> dict:
     else:
         stats = {
             "public_repos": 12,
-            "total_contributions": 138,
-            "total_commits": 128,
+            "total_contributions": 140,
+            "total_commits": 130,
             "total_prs": 1,
             "weeks": [],
-            "latest_commit": {
-                "repo": "kailasasiddartha",
-                "branch": "main",
-                "sha": "82ab450",
-                "message": "chore: refresh live profile metrics",
-                "date_iso": "2026-12-27T05:51:00Z",
-            },
             "updated_at": dt.datetime.now(dt.timezone.utc).isoformat(),
         }
 
     if refresh:
         stats = fetch_github_stats(stats)
         stats.pop("sites", None)
+        stats.pop("latest_commit", None)
         stats["updated_at"] = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
         STATS_PATH.write_text(json.dumps(stats, indent=2) + "\n", encoding="utf-8")
 
@@ -259,18 +213,6 @@ def load_stats(refresh: bool) -> dict:
 
 
 def build_hero(stats: dict, t: dict) -> str:
-    lc = stats["latest_commit"]
-    repo = lc["repo"]
-    msg = lc["message"]
-    wrapped = textwrap.wrap(f'"{msg}"', width=34)[:2]
-    if len(wrapped) == 2 and len(f'"{msg}"') > 66:
-        wrapped[1] = wrapped[1][:31].rstrip() + '…"'
-    msg_svg = "".join(
-        f'<text x="634" y="{101 + i * 16}" font-family="{FONT_SANS}" font-size="11.5" fill="{t["muted"]}">{escape(line)}</text>'
-        for i, line in enumerate(wrapped)
-    )
-    ist_label = format_ist(lc["date_iso"])
-
     cta_w = 178
     cta = (
         f'<rect x="30" y="168" width="{cta_w}" height="32" rx="8" fill="{t["accent"]}"/>'
@@ -281,6 +223,24 @@ def build_hero(stats: dict, t: dict) -> str:
     m1, mw1 = chip(622, 171, f'{stats["public_repos"]} repos', t["text"], t["well"], t["divider"], fs=10, px=9.5, h=26, rx=7)
     m2, mw2 = chip(622 + mw1 + 6, 171, f'{stats["total_contributions"]} contrib', t["accent_soft"], t["accent_bg"], t["accent_b"], fs=10, px=9.5, h=26, rx=7, bold=True)
     m3, _ = chip(622 + mw1 + 6 + mw2 + 6, 171, f'{stats["total_commits"]} commits', t["chip_ink"], t["well"], t["divider"], fs=10, px=8.5, h=26, rx=7)
+
+    record_rows = [
+        ("Bit N Build '26", "STATE WINNER", t["accent_soft"], t["accent_bg"], t["accent_b"]),
+        ("Convergence 2K26", "2ND PLACE", t["brass"], t["brass_bg"], t["brass_b"]),
+        ("GDGoC TechSprint", "TOP 10 / 75+", t["brass"], t["brass_bg"], t["brass_b"]),
+    ]
+    rec_svg = []
+    for i, (event, result, fg, bg, bd) in enumerate(record_rows):
+        ry = 83 + i * 31
+        if i > 0:
+            rec_svg.append(f'<line x1="634" y1="{ry - 19}" x2="866" y2="{ry - 19}" stroke="{t["divider"]}" stroke-width="1"/>')
+        bw = int(round(len(result) * 8.0 * 0.61 + 12))
+        bx = 866 - bw
+        rec_svg.append(
+            f'<text x="634" y="{ry}" font-family="{FONT_SANS}" font-size="11.5" font-weight="600" fill="{t["text"]}">{escape(event)}</text>'
+            f'<rect x="{bx}" y="{ry - 11.5}" width="{bw}" height="16.5" rx="4" fill="{bg}" stroke="{bd}" stroke-width="1"/>'
+            f'<text x="{bx + bw / 2:.1f}" y="{ry - 0.5}" text-anchor="middle" font-family="{FONT_MONO}" font-size="8" font-weight="600" fill="{fg}">{escape(result)}</text>'
+        )
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="900" height="226" viewBox="0 0 900 226" role="img" aria-label="Siddartha Kailasa — Issue 01 / 2026">
   <defs>
@@ -310,22 +270,19 @@ def build_hero(stats: dict, t: dict) -> str:
   {team_chip}
   <text x="{30 + cta_w + 10 + tw + 12}" y="188" font-family="{FONT_MONO}" font-size="10.5" fill="{t['subtle']}">2025–2029</text>
 
-  <!-- Right Live Activity Plate -->
+  <!-- Right Track Record Plate -->
   <rect x="600.5" y="0.5" width="299" height="225" rx="14" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1"/>
   <line x1="616" y1="1.5" x2="884" y2="1.5" stroke="{t['bevel']}" stroke-width="1"/>
 
-  <text x="622" y="38" font-family="{FONT_MONO}" font-size="10.2" font-weight="600" letter-spacing="1.2" fill="{t['subtle']}">LATEST ACTIVITY</text>
-  <text x="862" y="38" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" fill="{t['live']}">AUTO</text>
+  <text x="622" y="38" font-family="{FONT_MONO}" font-size="10.2" font-weight="600" letter-spacing="1.2" fill="{t['subtle']}">TRACK RECORD</text>
+  <text x="862" y="38" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" fill="{t['live']}">2026</text>
   <circle cx="873" cy="34.5" r="3.4" fill="{t['live']}" class="liveDot"/>
 
   <line x1="622" y1="53" x2="878" y2="53" stroke="{t['divider']}" stroke-width="1"/>
 
-  <!-- Recessed commit readout well -->
+  <!-- Recessed Track Record Ledger -->
   <rect x="622" y="63" width="256" height="94" rx="9" fill="{t['well']}" stroke="{t['divider']}" stroke-width="1"/>
-  <text x="634" y="82" font-family="{FONT_MONO}" font-size="10.2" fill="{t['subtle']}">▸ pushed  <tspan font-weight="600" fill="{t['link']}">{escape(repo)}</tspan></text>
-  {msg_svg}
-  <line x1="634" y1="129" x2="866" y2="129" stroke="{t['divider']}" stroke-width="1"/>
-  <text x="634" y="146" font-family="{FONT_MONO}" font-size="9.5" fill="{t['subtle']}"><tspan fill="{t['accent_soft']}">{escape(lc["sha"])}</tspan> · {escape(ist_label)}</text>
+  {"".join(rec_svg)}
 
   {m1}
   {m2}
@@ -626,7 +583,7 @@ def generate_all(stats: dict) -> int:
         old.unlink()
 
     for mode, t in THEMES.items():
-        save(f"header-{mode}.svg", build_hero(stats, t))
+        save(f"hero-index-{mode}.svg", build_hero(stats, t))
 
         globe = f'<circle cx="9" cy="9" r="7.2" fill="none" stroke="{t["accent_soft"]}" stroke-width="1.6"/><ellipse cx="9" cy="9" rx="3.2" ry="7.2" fill="none" stroke="{t["accent_soft"]}" stroke-width="1.2"/><line x1="2" y1="9" x2="16" y2="9" stroke="{t["accent_soft"]}" stroke-width="1.2"/>'
         gh = f'<path d="M9 1.5a7.5 7.5 0 0 0-2.37 14.62c.38.07.52-.16.52-.36v-1.27c-2.1.46-2.54-1.01-2.54-1.01-.34-.87-.84-1.1-.84-1.1-.69-.47.05-.46.05-.46.76.05 1.16.78 1.16.78.68 1.16 1.77.82 2.2.63.07-.49.26-.82.48-1.01-1.67-.19-3.43-.84-3.43-3.72 0-.82.3-1.49.78-2.02-.08-.19-.34-.96.07-2 0 0 .64-.2 2.08.78a7.2 7.2 0 0 1 3.79 0c1.44-.98 2.08-.78 2.08-.78.41 1.04.15 1.81.07 2 .49.53.78 1.2.78 2.02 0 2.89-1.76 3.53-3.44 3.71.27.24.51.7.51 1.41v2.09c0 .2.14.44.52.36A7.5 7.5 0 0 0 9 1.5Z" fill="{t["muted"]}"/>'

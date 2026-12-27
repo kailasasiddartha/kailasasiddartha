@@ -1,7 +1,7 @@
 <div align="center">
 
-<!-- MASTHEAD & LIVE ACTIVITY -->
-<a href="https://siddarthakailasa.me"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/header-light.svg" /><img alt="Siddartha Kailasa — Issue 01 / 2026" src="./assets/header-dark.svg" width="100%" /></picture></a>
+<!-- MASTHEAD & TRACK RECORD -->
+<a href="https://siddarthakailasa.me"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-index-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/hero-index-light.svg" /><img alt="Siddartha Kailasa — Issue 01 / 2026" src="./assets/hero-index-dark.svg" width="100%" /></picture></a>
 
 <!-- NAVIGATION PILLS -->
 <p>
