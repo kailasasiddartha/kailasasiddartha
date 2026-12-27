@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="214" viewBox="0 0 900 214" role="img" aria-label="Siddartha Kailasa — Student Developer">
+  <defs>
+    <style>
+      @keyframes softPulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.4; }
+      }
+      .dot { animation: softPulse 2.6s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <!-- Left Card: Identity -->
+  <rect x="0.5" y="0.5" width="587" height="213" rx="16" fill="#141416" stroke="#27272a" stroke-width="1"/>
+  <text x="30" y="34" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="500" letter-spacing="1.2" fill="#8a8a93">STUDENT DEVELOPER</text>
+  <text x="558" y="34" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" fill="#8a8a93">GRIET · CS '29</text>
+
+  <text x="30" y="92" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="36" font-weight="700" letter-spacing="-1" fill="#f4f4f5">Siddartha Kailasa</text>
+  <text x="30" y="122" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#a1a1aa">Building practical AI/ML tools, interactive web apps,</text>
+  <text x="30" y="143" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="400" fill="#a1a1aa">and developer tooling from Hyderabad.</text>
+
+  <rect x="30" y="162" width="165" height="28" rx="7" fill="#1c1c1f" stroke="#27272a" stroke-width="1"/><text x="112.5" y="179.8" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" font-weight="500" fill="#f4f4f5">siddarthakailasa.me ↗</text>
+  <text x="209" y="180" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#8a8a93">Hyderabad, India</text>
+
+  <!-- Right Card: Right Now -->
+  <rect x="602.5" y="0.5" width="297" height="213" rx="16" fill="#141416" stroke="#27272a" stroke-width="1"/>
+  <text x="628" y="34" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="500" letter-spacing="1.2" fill="#8a8a93">RIGHT NOW</text>
+  <circle cx="868" cy="30.5" r="3.5" fill="#3fb950" class="dot"/>
+
+  <line x1="628" y1="50" x2="872" y2="50" stroke="#232327" stroke-width="1"/>
+
+  <text x="628" y="84" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#f4f4f5">Building GHOST-QUEUE</text>
+  <text x="628" y="106" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" fill="#a1a1aa">Experimental project in active R&amp;D.</text>
+
+  <text x="628" y="136" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12.5" fill="#a1a1aa">Exploring Gemini &amp; agentic workflows</text>
+
+  <rect x="628" y="164" width="52" height="25" rx="6" fill="#1e1e22" stroke="#2e2e33" stroke-width="1"/><text x="654.0" y="180.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="500" fill="#d4d4d8">AI/ML</text>
+  <rect x="686" y="164" width="71" height="25" rx="6" fill="#1e1e22" stroke="#2e2e33" stroke-width="1"/><text x="721.5" y="180.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="500" fill="#d4d4d8">Web Apps</text>
+  <rect x="763" y="164" width="84" height="25" rx="6" fill="#1e1e22" stroke="#2e2e33" stroke-width="1"/><text x="805.0" y="180.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="10.5" font-weight="500" fill="#d4d4d8">Agentic AI</text>
+</svg>
