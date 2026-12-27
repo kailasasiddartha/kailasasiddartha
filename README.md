@@ -14,7 +14,7 @@
 <p>
   <a href="https://earthlens-five.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/proj-earthlens-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/proj-earthlens-light.svg" /><img alt="Earth Lens — earthlens-five.vercel.app" src="./assets/proj-earthlens-dark.svg" width="32.5%" /></picture></a>
   <a href="https://kailasasiddartha.github.io/FinTeens/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/proj-finteens-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/proj-finteens-light.svg" /><img alt="FinTeens — kailasasiddartha.github.io/FinTeens" src="./assets/proj-finteens-dark.svg" width="32.5%" /></picture></a>
-  <a href="https://ghost-queue-4ddef.web.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/proj-ghostqueue-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/proj-ghostqueue-light.svg" /><img alt="GHOST-QUEUE — ghost-queue-4ddef.web.app" src="./assets/proj-ghostqueue-dark.svg" width="32.5%" /></picture></a>
+  <a href="https://ghost-queue-4ddef.web.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/live-ghostqueue-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/live-ghostqueue-light.svg" /><img alt="GHOST-QUEUE — ghost-queue-4ddef.web.app" src="./assets/live-ghostqueue-dark.svg" width="32.5%" /></picture></a>
 </p>
 
 <!-- OPEN SOURCE & COLLABORATIVE WORK -->
