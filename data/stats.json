@@ -1,7 +1,7 @@
 {
   "public_repos": 12,
-  "total_contributions": 139,
-  "total_commits": 129,
+  "total_contributions": 140,
+  "total_commits": 130,
   "total_prs": 1,
   "weeks": [
     {
@@ -1672,7 +1672,7 @@
       "contributionDays": [
         {
           "date": "2026-12-27",
-          "contributionCount": 7
+          "contributionCount": 8
         }
       ]
     }
@@ -1680,46 +1680,9 @@
   "latest_commit": {
     "repo": "kailasasiddartha",
     "branch": "main",
-    "sha": "d76a260",
-    "message": "feat: upgrade to living editorial anthology profile with auto-updating Actions",
-    "date_iso": "2026-12-27T05:50:40Z"
+    "sha": "2fbaf15",
+    "message": "polish: switch to jade-emerald palette, drop deployments & lab row, fix timeline order & add Study Learn AI",
+    "date_iso": "2026-12-27T06:10:22Z"
   },
-  "sites": [
-    {
-      "name": "siddarthakailasa.me",
-      "url": "https://siddarthakailasa.me",
-      "ok": true,
-      "status": 200,
-      "ms": 333
-    },
-    {
-      "name": "earthlens",
-      "url": "https://earthlens-five.vercel.app",
-      "ok": true,
-      "status": 200,
-      "ms": 56
-    },
-    {
-      "name": "healthgrid",
-      "url": "https://health-grid-smoky.vercel.app",
-      "ok": true,
-      "status": 200,
-      "ms": 133
-    },
-    {
-      "name": "ghost-queue",
-      "url": "https://ghost-queue-4ddef.web.app/",
-      "ok": true,
-      "status": 200,
-      "ms": 381
-    },
-    {
-      "name": "finteens",
-      "url": "https://fin-teens-app-demo.vercel.app",
-      "ok": true,
-      "status": 200,
-      "ms": 172
-    }
-  ],
-  "updated_at": "2026-12-27T05:51:02+00:00"
+  "updated_at": "2026-12-27T06:10:41+00:00"
 }
